@@ -1,0 +1,15 @@
+package com.android.apksig.internal.apk.stamp;
+/* loaded from: /home/user/fileio_app/apk_extracted/classes2.dex */
+public class SourceStampConstants {
+    public static final int PROOF_OF_ROTATION_ATTR_ID = -1654455305;
+    public static final java.lang.String SOURCE_STAMP_CERTIFICATE_HASH_ZIP_ENTRY_NAME = "stamp-cert-sha256";
+    public static final int STAMP_TIME_ATTR_ID = -465807034;
+    public static final int V1_SOURCE_STAMP_BLOCK_ID = 722016414;
+    public static final int V2_SOURCE_STAMP_BLOCK_ID = 1845461005;
+
+    private SourceStampConstants() {
+            r0 = this;
+            r0.<init>()
+            return
+    }
+}

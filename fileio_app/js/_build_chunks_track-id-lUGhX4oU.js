@@ -1,0 +1,4 @@
+const a=(t,e)=>t?`${t}.${e}`:void 0,n=t=>{if(typeof t!="string"&&typeof t!="number"&&typeof t!="boolean")return"option";const e=String(t).replace(/([a-z0-9])([A-Z])/g,"$1-$2").toLowerCase().replace(/[^a-z0-9-]+/g,"-").replace(/^-+|-+$/g,"");return/^[a-z0-9][a-z0-9-]{0,39}$/.test(e)?e:"option"},s=t=>{const e=String(t??""),r=e.match(/^https?:\/\/(?:www\.)?([^/?#]+)/);if(r)return n(r[1].replace(/\.[a-z]+$/,""));const o=e.split(/[?#]/)[0].split("/").filter(Boolean);return n(o[o.length-1]??"home")};export{n as a,a as b,s as t};
+!function(){try{var e="undefined"!=typeof window?window:"undefined"!=typeof global?global:"undefined"!=typeof self?self:{},n=(new Error).stack;n&&(e._sentryDebugIds=e._sentryDebugIds||{},e._sentryDebugIds[n]="a3504b5e-d0c3-5f16-bba1-fcb9cc3ef099")}catch(e){}}()
+//# debugId=a3504b5e-d0c3-5f16-bba1-fcb9cc3ef099
+//# sourceMappingURL=track-id-lUGhX4oU.js.map

@@ -1,0 +1,17 @@
+package x1;
+/* JADX WARN: Method from annotation default annotation not found: i */
+/* JADX WARN: Method from annotation default annotation not found: n */
+/* JADX WARN: Method from annotation default annotation not found: s */
+@java.lang.annotation.Retention(java.lang.annotation.RetentionPolicy.RUNTIME)
+/* loaded from: /home/user/fileio_app/apk_extracted/classes.dex */
+public @interface e {
+    java.lang.String c() default "";
+
+    java.lang.String f() default "";
+
+    int[] l() default {};
+
+    java.lang.String m() default "";
+
+    int v() default 1;
+}

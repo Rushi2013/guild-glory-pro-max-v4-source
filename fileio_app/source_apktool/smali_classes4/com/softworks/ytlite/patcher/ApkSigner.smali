@@ -1,0 +1,3515 @@
+.class public final Lcom/softworks/ytlite/patcher/ApkSigner;
+.super Ljava/lang/Object;
+.source "ApkSigner.kt"
+
+
+# annotations
+.annotation runtime Lkotlin/Metadata;
+    d1 = {
+        "\u0000>\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\u0008\u0002\n\u0002\u0010\u000e\n\u0002\u0008\u0003\n\u0002\u0018\u0002\n\u0002\u0008\u0005\n\u0002\u0018\u0002\n\u0002\u0008\u0004\n\u0002\u0010\u0012\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0008\u0002\u0008\u00c6\u0002\u0018\u00002\u00020\u0001B\u0007\u0008\u0002\u00a2\u0006\u0002\u0010\u0002J\u0006\u0010\u0012\u001a\u00020\u0013J\u001e\u0010\u0014\u001a\u00020\u00152\u0006\u0010\u0016\u001a\u00020\u00172\u0006\u0010\u0018\u001a\u00020\u00192\u0006\u0010\u001a\u001a\u00020\u0019R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T\u00a2\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0082T\u00a2\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0004X\u0082T\u00a2\u0006\u0002\n\u0000R\u001b\u0010\u0007\u001a\u00020\u00088BX\u0082\u0084\u0002\u00a2\u0006\u000c\n\u0004\u0008\u000b\u0010\u000c\u001a\u0004\u0008\t\u0010\nR\u001b\u0010\r\u001a\u00020\u000e8BX\u0082\u0084\u0002\u00a2\u0006\u000c\n\u0004\u0008\u0011\u0010\u000c\u001a\u0004\u0008\u000f\u0010\u0010\u00a8\u0006\u001b"
+    }
+    d2 = {
+        "Lcom/softworks/ytlite/patcher/ApkSigner;",
+        "",
+        "()V",
+        "CERT_DER_B64",
+        "",
+        "KEY_DER_B64",
+        "TAG",
+        "cert",
+        "Ljava/security/cert/X509Certificate;",
+        "getCert",
+        "()Ljava/security/cert/X509Certificate;",
+        "cert$delegate",
+        "Lkotlin/Lazy;",
+        "privateKey",
+        "Ljava/security/PrivateKey;",
+        "getPrivateKey",
+        "()Ljava/security/PrivateKey;",
+        "privateKey$delegate",
+        "certDigestSha256",
+        "",
+        "sign",
+        "",
+        "context",
+        "Landroid/content/Context;",
+        "unsignedApk",
+        "Ljava/io/File;",
+        "signedApk",
+        "app_debug"
+    }
+    k = 0x1
+    mv = {
+        0x1,
+        0x9,
+        0x0
+    }
+    xi = 0x30
+.end annotation
+
+
+# static fields
+.field private static final CERT_DER_B64:Ljava/lang/String;
+
+.field public static final INSTANCE:Lcom/softworks/ytlite/patcher/ApkSigner;
+
+.field private static final KEY_DER_B64:Ljava/lang/String;
+
+.field private static final TAG:Ljava/lang/String;
+
+.field private static final cert$delegate:Lkotlin/Lazy;
+
+.field private static final privateKey$delegate:Lkotlin/Lazy;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 3
+
+    const/16 v0, 0x9
+
+    new-array v0, v0, [B
+
+    fill-array-data v0, :array_0
+
+    const/16 v1, 0x8
+
+    new-array v2, v1, [B
+
+    fill-array-data v2, :array_1
+
+    invoke-static {v0, v2}, Lcom/softworks/ytlite/StringFog;->decrypt([B[B)Ljava/lang/String;
+
+    move-result-object v0
+
+    sput-object v0, Lcom/softworks/ytlite/patcher/ApkSigner;->TAG:Ljava/lang/String;
+
+    const/16 v0, 0x65c
+
+    new-array v0, v0, [B
+
+    fill-array-data v0, :array_2
+
+    new-array v2, v1, [B
+
+    fill-array-data v2, :array_3
+
+    invoke-static {v0, v2}, Lcom/softworks/ytlite/StringFog;->decrypt([B[B)Ljava/lang/String;
+
+    move-result-object v0
+
+    sput-object v0, Lcom/softworks/ytlite/patcher/ApkSigner;->KEY_DER_B64:Ljava/lang/String;
+
+    const/16 v0, 0x3d4
+
+    new-array v0, v0, [B
+
+    fill-array-data v0, :array_4
+
+    new-array v1, v1, [B
+
+    fill-array-data v1, :array_5
+
+    invoke-static {v0, v1}, Lcom/softworks/ytlite/StringFog;->decrypt([B[B)Ljava/lang/String;
+
+    move-result-object v0
+
+    sput-object v0, Lcom/softworks/ytlite/patcher/ApkSigner;->CERT_DER_B64:Ljava/lang/String;
+
+    new-instance v0, Lcom/softworks/ytlite/patcher/ApkSigner;
+
+    invoke-direct {v0}, Lcom/softworks/ytlite/patcher/ApkSigner;-><init>()V
+
+    sput-object v0, Lcom/softworks/ytlite/patcher/ApkSigner;->INSTANCE:Lcom/softworks/ytlite/patcher/ApkSigner;
+
+    .line 39
+    sget-object v0, Lcom/softworks/ytlite/patcher/ApkSigner$privateKey$2;->INSTANCE:Lcom/softworks/ytlite/patcher/ApkSigner$privateKey$2;
+
+    check-cast v0, Lkotlin/jvm/functions/Function0;
+
+    invoke-static {v0}, Lkotlin/LazyKt;->lazy(Lkotlin/jvm/functions/Function0;)Lkotlin/Lazy;
+
+    move-result-object v0
+
+    sput-object v0, Lcom/softworks/ytlite/patcher/ApkSigner;->privateKey$delegate:Lkotlin/Lazy;
+
+    .line 44
+    sget-object v0, Lcom/softworks/ytlite/patcher/ApkSigner$cert$2;->INSTANCE:Lcom/softworks/ytlite/patcher/ApkSigner$cert$2;
+
+    check-cast v0, Lkotlin/jvm/functions/Function0;
+
+    invoke-static {v0}, Lkotlin/LazyKt;->lazy(Lkotlin/jvm/functions/Function0;)Lkotlin/Lazy;
+
+    move-result-object v0
+
+    sput-object v0, Lcom/softworks/ytlite/patcher/ApkSigner;->cert$delegate:Lkotlin/Lazy;
+
+    return-void
+
+    :array_0
+    .array-data 1
+        -0x45t
+        -0x10t
+        -0x1bt
+        -0x37t
+        0x5dt
+        0x1dt
+        0x35t
+        0x38t
+        -0x70t
+    .end array-data
+
+    nop
+
+    :array_1
+    .array-data 1
+        -0x1et
+        -0x7ct
+        -0x4bt
+        -0x58t
+        0x29t
+        0x7et
+        0x5dt
+        0x5dt
+    .end array-data
+
+    :array_2
+    .array-data 1
+        0x5ft
+        0x30t
+        -0x39t
+        -0x5dt
+        0x68t
+        0x26t
+        -0x28t
+        0x12t
+        0x53t
+        0x3dt
+        -0x31t
+        -0x58t
+        0x5ct
+        0x36t
+        -0x6t
+        0x21t
+        0x7at
+        0x12t
+        -0x19t
+        -0x5ft
+        0x27t
+        0x26t
+        -0x5ft
+        0x12t
+        0x53t
+        0x28t
+        -0x35t
+        -0x60t
+        0x5ft
+        0x10t
+        -0x3et
+        0x13t
+        0x50t
+        0x32t
+        -0x1bt
+        -0x6ft
+        0x79t
+        0x36t
+        -0x3et
+        0x3ct
+        0x53t
+        0x1et
+        -0x35t
+        -0x59t
+        0x5ft
+        0x3et
+        -0x28t
+        0x12t
+        0x53t
+        0x28t
+        -0x36t
+        -0x51t
+        0x54t
+        0x16t
+        -0x2t
+        0x39t
+        0x77t
+        0x36t
+        -0x34t
+        -0x55t
+        0x4bt
+        0x63t
+        -0x59t
+        0x3et
+        0x47t
+        0x1at
+        -0x9t
+        -0x56t
+        0x54t
+        0x29t
+        -0xct
+        0x3ft
+        0x60t
+        0x1at
+        -0x15t
+        -0x7bt
+        0x4ct
+        0x35t
+        -0x4t
+        0x2at
+        0x46t
+        0x8t
+        -0x5bt
+        -0x2et
+        0x51t
+        0x23t
+        -0xat
+        0x68t
+        0x41t
+        0x1t
+        -0x37t
+        -0x41t
+        0x54t
+        0x3ct
+        -0x10t
+        0x3bt
+        0x74t
+        0xbt
+        -0x13t
+        -0x21t
+        0x46t
+        0x67t
+        -0xdt
+        0x7bt
+        0x39t
+        0x2et
+        -0x3bt
+        -0x4bt
+        0x6at
+        0x63t
+        -0x5et
+        0x3ft
+        0x78t
+        0x33t
+        -0x45t
+        -0x4et
+        0x4at
+        0x36t
+        -0x24t
+        0x23t
+        0x5at
+        0x3at
+        -0x41t
+        -0x76t
+        0x5at
+        0x3dt
+        -0x4t
+        0x3et
+        0x53t
+        0x2dt
+        -0x6t
+        -0x7ft
+        0x64t
+        0x6t
+        -0x28t
+        0x18t
+        0x55t
+        0x4et
+        -0x1et
+        -0x76t
+        0x5bt
+        0x26t
+        -0x6t
+        0x3ft
+        0x5et
+        0x49t
+        -0x1at
+        -0x56t
+        0x29t
+        0x67t
+        -0x3bt
+        0x22t
+        0x43t
+        0xbt
+        -0x3et
+        -0x2et
+        0x4dt
+        0x7t
+        -0x5ft
+        0x18t
+        0x6bt
+        0x14t
+        -0x19t
+        -0x57t
+        0x5ct
+        0x0t
+        -0x1bt
+        0x15t
+        0x70t
+        0x4ft
+        -0x3at
+        -0x80t
+        0x4at
+        0x3bt
+        -0x2t
+        0x14t
+        0x76t
+        0xat
+        -0x5t
+        -0x60t
+        0x58t
+        0x1ft
+        -0x8t
+        0x7bt
+        0x41t
+        0x33t
+        -0x2t
+        -0x72t
+        0x77t
+        0x60t
+        -0x5t
+        0x29t
+        0x27t
+        0x56t
+        -0x5t
+        -0x51t
+        0x6et
+        0x3et
+        -0x1et
+        0x28t
+        0x6bt
+        0x12t
+        -0x21t
+        -0x2at
+        0x55t
+        0x38t
+        -0x20t
+        0x68t
+        0x76t
+        0x4bt
+        -0x2at
+        -0x29t
+        0x5bt
+        0x9t
+        -0x3dt
+        0x19t
+        0x40t
+        0x1ft
+        -0x24t
+        -0x5et
+        0x57t
+        0x32t
+        -0x10t
+        0x1bt
+        0x7bt
+        0xat
+        -0x33t
+        -0x7dt
+        0x31t
+        0x3dt
+        -0x3t
+        0x13t
+        0x26t
+        0x37t
+        -0x5t
+        -0x6ct
+        0x69t
+        0x1ft
+        -0x20t
+        0x8t
+        0x74t
+        0x41t
+        -0x7t
+        -0x42t
+        0x74t
+        0x20t
+        -0x39t
+        0x1t
+        0x27t
+        0x4et
+        -0x2ct
+        -0x6et
+        0x66t
+        0x16t
+        -0x15t
+        0x32t
+        0x67t
+        0x2ft
+        -0x22t
+        -0x80t
+        0x58t
+        0x1dt
+        -0x1t
+        0x9t
+        0x74t
+        0xft
+        -0x29t
+        -0x7dt
+        0x2at
+        0x1et
+        -0x3at
+        0x1t
+        0x39t
+        0x1ct
+        -0x42t
+        -0x72t
+        0x26t
+        0x67t
+        -0x46t
+        0x19t
+        0x54t
+        0x40t
+        -0x3bt
+        -0x4ct
+        0x68t
+        0x22t
+        -0x5t
+        0x3et
+        0x24t
+        0x1bt
+        -0x14t
+        -0x4ct
+        0x6dt
+        0x3bt
+        -0x28t
+        0x18t
+        0x43t
+        0x4at
+        -0x3et
+        -0x60t
+        0x73t
+        0x68t
+        -0x42t
+        0x32t
+        0x5et
+        0x37t
+        -0xct
+        -0x6ft
+        0x73t
+        0x13t
+        -0x9t
+        0x1et
+        0x54t
+        0x4at
+        -0x20t
+        -0x30t
+        0x27t
+        0x7et
+        -0x20t
+        0x0t
+        0x44t
+        0xft
+        -0x25t
+        -0x7dt
+        0x27t
+        0x7et
+        -0x40t
+        0x3ft
+        0x62t
+        0x1at
+        -0x37t
+        -0x37t
+        0x79t
+        0x15t
+        -0x1et
+        0xat
+        0x54t
+        0xdt
+        -0x41t
+        -0x2at
+        0x67t
+        0x35t
+        -0x22t
+        0x28t
+        0x66t
+        0x30t
+        -0x48t
+        -0x61t
+        0x68t
+        0x38t
+        -0x17t
+        0x1ft
+        0x63t
+        0x3et
+        -0x20t
+        -0x70t
+        0x53t
+        0x2t
+        -0x2t
+        0x0t
+        0x5bt
+        0x12t
+        -0x39t
+        -0x4ft
+        0x66t
+        0x1ft
+        -0x5dt
+        0x29t
+        0x43t
+        0x3t
+        -0x25t
+        -0x72t
+        0x6at
+        0x16t
+        -0xdt
+        0x15t
+        0x64t
+        0x14t
+        -0x43t
+        -0x44t
+        0x5ct
+        0x3at
+        -0x27t
+        0x66t
+        0x42t
+        0x9t
+        -0x1et
+        -0x64t
+        0x2ft
+        0x13t
+        -0x26t
+        0x2t
+        0x53t
+        0x1et
+        -0x3dt
+        -0x5ct
+        0x5ft
+        0x10t
+        -0x2ct
+        0x13t
+        0x75t
+        0x1et
+        -0x35t
+        -0x59t
+        0x55t
+        0x68t
+        -0xat
+        0x62t
+        0x4at
+        0x38t
+        -0x1ct
+        -0x77t
+        0x26t
+        0x38t
+        -0x46t
+        0x1t
+        0x21t
+        0x2bt
+        -0xct
+        -0x5ct
+        0x48t
+        0x62t
+        -0x10t
+        0x36t
+        0x24t
+        0x3t
+        -0x14t
+        -0x6dt
+        0x6at
+        0x1at
+        -0x2dt
+        0x3bt
+        0x67t
+        0x1bt
+        -0x31t
+        -0x61t
+        0x50t
+        0x18t
+        -0x3bt
+        0x11t
+        0x7ft
+        0x20t
+        -0xct
+        -0x5dt
+        0x7at
+        0x1t
+        -0x39t
+        0x23t
+        0x62t
+        0x29t
+        -0x1t
+        -0x4ct
+        0x78t
+        0x7at
+        -0x21t
+        0x61t
+        0x74t
+        0x28t
+        -0x22t
+        -0x2ft
+        0x5ft
+        0x5t
+        -0x24t
+        0x3et
+        0x26t
+        0x4et
+        -0x4t
+        -0x61t
+        0x7dt
+        0x14t
+        -0x21t
+        0x61t
+        0x23t
+        0x31t
+        -0x3et
+        -0x64t
+        0x67t
+        0x24t
+        -0x2et
+        0x39t
+        0x24t
+        0x2ct
+        -0x31t
+        -0x57t
+        0x2ft
+        0x27t
+        -0x5ft
+        0x18t
+        0x46t
+        0x23t
+        -0x38t
+        -0x41t
+        0x4ft
+        0x27t
+        -0x6t
+        0x28t
+        0x7et
+        0x48t
+        -0x1bt
+        -0x55t
+        0x49t
+        0x19t
+        -0x5ct
+        0x1ft
+        0x42t
+        0x18t
+        -0x5bt
+        -0x76t
+        0x29t
+        0x60t
+        -0x7t
+        0x67t
+        0x50t
+        0x1dt
+        -0x4t
+        -0x73t
+        0x70t
+        0x22t
+        -0x30t
+        0x39t
+        0x5bt
+        0x34t
+        -0x3et
+        -0x78t
+        0x64t
+        0x3bt
+        -0x8t
+        0x36t
+        0x26t
+        0xct
+        -0x24t
+        -0x71t
+        0x46t
+        0x63t
+        -0x1at
+        0x31t
+        0x61t
+        0x49t
+        -0xct
+        -0x53t
+        0x7ct
+        0x5t
+        -0x38t
+        0x1ft
+        0x60t
+        0x2ft
+        -0x5ft
+        -0x33t
+        0x6ct
+        0x8t
+        -0x9t
+        0x62t
+        0x7et
+        0x3ft
+        -0x1ct
+        -0x59t
+        0x55t
+        0x3at
+        -0x29t
+        0x7t
+        0x78t
+        0x2et
+        -0x25t
+        -0x5ft
+        0x6dt
+        0x7et
+        -0x28t
+        0x63t
+        0x25t
+        0x3at
+        -0x38t
+        -0x4at
+        0x5dt
+        0x3ct
+        -0x3t
+        0x62t
+        0x2at
+        0x56t
+        -0x15t
+        -0x59t
+        0x5bt
+        0x23t
+        -0x1dt
+        0x17t
+        0x5et
+        0x28t
+        -0x15t
+        -0x21t
+        0x50t
+        0x63t
+        -0xdt
+        0x5t
+        0x5bt
+        0x48t
+        -0x17t
+        -0x4ft
+        0x79t
+        0x1bt
+        -0x42t
+        0x5t
+        0x66t
+        0x37t
+        -0x23t
+        -0x5et
+        0x53t
+        0x17t
+        -0x28t
+        0x34t
+        0x61t
+        0x4at
+        -0x3ct
+        -0x61t
+        0x57t
+        0x10t
+        -0xbt
+        0x6t
+        0x63t
+        0x12t
+        -0x5t
+        -0x30t
+        0x31t
+        0x63t
+        -0x30t
+        0x2t
+        0x5et
+        0x2ct
+        -0x2ct
+        -0x52t
+        0x31t
+        0x66t
+        -0x1dt
+        0x22t
+        0x47t
+        0xbt
+        -0x16t
+        -0x60t
+        0x6ft
+        0x37t
+        -0x1ft
+        0x6t
+        0x45t
+        0x4et
+        -0x25t
+        -0x2et
+        0x4dt
+        0x1ft
+        -0x1at
+        0x35t
+        0x6at
+        0x0t
+        -0x4t
+        -0x64t
+        0x6at
+        0x3ft
+        -0x4t
+        0x9t
+        0x45t
+        0x2et
+        -0x18t
+        -0x2ct
+        0x76t
+        0x7at
+        -0x5bt
+        0x7bt
+        0x60t
+        0x1et
+        -0x35t
+        -0x33t
+        0x51t
+        0x20t
+        -0x3ct
+        0x7bt
+        0x27t
+        0x18t
+        -0x40t
+        -0x64t
+        0x77t
+        0x2t
+        -0xbt
+        0x61t
+        0x7ct
+        0x2et
+        -0x2at
+        -0x37t
+        0x47t
+        0x8t
+        -0x39t
+        0x7ft
+        0x67t
+        0xdt
+        -0x37t
+        -0x7ct
+        0x2bt
+        0x62t
+        -0x8t
+        0x33t
+        0x7ct
+        0x1bt
+        -0x2t
+        -0x2bt
+        0x2et
+        0x15t
+        -0x35t
+        0x34t
+        0x75t
+        0x8t
+        -0x2t
+        -0x22t
+        0x76t
+        0x39t
+        -0x5dt
+        0x27t
+        0x5dt
+        0x2dt
+        -0x1et
+        -0x30t
+        0x2et
+        0x7t
+        -0x1ft
+        0x21t
+        0x64t
+        0xft
+        -0x35t
+        -0x30t
+        0x68t
+        0x4t
+        -0x29t
+        0x26t
+        0x78t
+        0x1dt
+        -0x45t
+        -0x75t
+        0x64t
+        0x1et
+        -0x3at
+        0x7t
+        0x63t
+        0xft
+        -0x34t
+        -0x2dt
+        0x77t
+        0x3bt
+        -0x29t
+        0x20t
+        0x2bt
+        0x28t
+        -0x3bt
+        -0x5ct
+        0x79t
+        0x0t
+        -0x2bt
+        0x7bt
+        0x56t
+        0x3et
+        -0x9t
+        -0x64t
+        0x7ct
+        0x38t
+        -0x9t
+        0x5t
+        0x24t
+        0x30t
+        -0x11t
+        -0x4ct
+        0x79t
+        0x27t
+        -0x3ft
+        0x69t
+        0x64t
+        0x11t
+        -0x15t
+        -0x2et
+        0x6et
+        0xbt
+        -0xbt
+        0x39t
+        0x42t
+        0x2et
+        -0x1dt
+        -0x74t
+        0x5ct
+        0x1ft
+        -0x1at
+        0x3et
+        0x7dt
+        0x32t
+        -0x4t
+        -0x5dt
+        0x2et
+        0x35t
+        -0x3et
+        0x3et
+        0x5bt
+        0x0t
+        -0x24t
+        -0x75t
+        0x2at
+        0x1at
+        -0x1dt
+        0x23t
+        0x7bt
+        0x11t
+        -0x17t
+        -0x4dt
+        0x7at
+        0x6t
+        -0x22t
+        0x27t
+        0x73t
+        0x18t
+        -0x1ct
+        -0x44t
+        0x2ct
+        0x4t
+        -0x5et
+        0x0t
+        0x46t
+        0x4dt
+        -0x1t
+        -0x62t
+        0x2et
+        0x6t
+        -0x1dt
+        0x1ct
+        0x6bt
+        0xet
+        -0x18t
+        -0x6dt
+        0x5bt
+        0x0t
+        -0x8t
+        0x3dt
+        0x57t
+        0x3ft
+        -0x6t
+        -0x74t
+        0x5at
+        0x37t
+        -0x15t
+        0x3bt
+        0x26t
+        0x28t
+        -0x7t
+        -0x5dt
+        0x7ct
+        0xbt
+        -0x2ct
+        0x23t
+        0x39t
+        0x3dt
+        -0x2ct
+        -0x7et
+        0x75t
+        0x29t
+        -0x8t
+        0x36t
+        0x77t
+        0x2et
+        -0x37t
+        -0x76t
+        0x4et
+        0x2bt
+        -0x2dt
+        0x67t
+        0x5ct
+        0x3bt
+        -0x20t
+        -0x70t
+        0x64t
+        0x1dt
+        -0x30t
+        0x21t
+        0x75t
+        0x13t
+        -0x45t
+        -0x75t
+        0x57t
+        0x33t
+        -0x3ft
+        0x3ct
+        0x5bt
+        0xbt
+        -0x45t
+        -0x2et
+        0x4bt
+        0x15t
+        -0xdt
+        0x33t
+        0x5ct
+        0x1ct
+        -0x35t
+        -0x21t
+        0x76t
+        0x64t
+        -0x27t
+        0x3bt
+        0x74t
+        0x31t
+        -0x31t
+        -0x7dt
+        0x2dt
+        0x9t
+        -0x1ct
+        0x3dt
+        0x50t
+        0x2ct
+        -0x28t
+        -0x6bt
+        0x72t
+        0x34t
+        -0x3t
+        0x3ct
+        0x70t
+        0x28t
+        -0x2ct
+        -0x2ft
+        0x4bt
+        0x3t
+        -0x2at
+        0x22t
+        0x5at
+        0xet
+        -0x3bt
+        -0x5ct
+        0x79t
+        0x0t
+        -0x2bt
+        0x1at
+        0x60t
+        0x1ft
+        -0xat
+        -0x49t
+        0x76t
+        0x14t
+        -0x2ct
+        0x4t
+        0x60t
+        0x8t
+        -0x21t
+        -0x2ct
+        0x7at
+        0x13t
+        -0x5bt
+        0x37t
+        0x77t
+        0x8t
+        -0x4at
+        -0x71t
+        0x6et
+        0x19t
+        -0x2et
+        0x17t
+        0x4bt
+        0x3et
+        -0x31t
+        -0x33t
+        0x79t
+        0x20t
+        -0x35t
+        0x34t
+        0x20t
+        0x3et
+        -0x25t
+        -0x6ct
+        0x27t
+        0x1ft
+        -0x2dt
+        0x18t
+        0x5et
+        0x30t
+        -0x3et
+        -0x6bt
+        0x7bt
+        0x22t
+        -0x22t
+        0x1bt
+        0x78t
+        0xbt
+        -0x4at
+        -0x4ft
+        0x68t
+        0x3ct
+        -0x2et
+        0x1dt
+        0x55t
+        0x29t
+        -0x3et
+        -0x7ft
+        0x26t
+        0x3ft
+        -0x42t
+        0x1at
+        0x4at
+        0x30t
+        -0x46t
+        -0x22t
+        0x7bt
+        0x1ft
+        -0x3ft
+        0x16t
+        0x7bt
+        0x21t
+        -0x11t
+        -0x76t
+        0x29t
+        0x61t
+        -0x5bt
+        0x5t
+        0x7at
+        0x16t
+        -0x33t
+        -0x5ft
+        0x4et
+        0x3ft
+        -0x3ct
+        0x61t
+        0x42t
+        0x3ft
+        -0x3ct
+        -0x52t
+        0x71t
+        0x66t
+        -0x24t
+        0x37t
+        0x6at
+        0x10t
+        -0x41t
+        -0x7ct
+        0x59t
+        0x2bt
+        -0x26t
+        0x7ft
+        0x7ft
+        0x11t
+        -0x5t
+        -0x51t
+        0x54t
+        0x68t
+        -0x20t
+        0x33t
+        0x2bt
+        0x2dt
+        -0x28t
+        -0x55t
+        0x5bt
+        0x36t
+        -0x1et
+        0x11t
+        0x79t
+        0x1bt
+        -0x27t
+        -0x59t
+        0x70t
+        0x2bt
+        -0x27t
+        0x35t
+        0x59t
+        0x1et
+        -0x37t
+        -0x52t
+        0x28t
+        0x19t
+        -0x30t
+        0x3t
+        0x73t
+        0x48t
+        -0x43t
+        -0x7dt
+        0x56t
+        0x3ct
+        -0x2bt
+        0x18t
+        0x7et
+        0x30t
+        -0x3at
+        -0x30t
+        0x6at
+        0x9t
+        -0x1et
+        0x28t
+        0x20t
+        0x3dt
+        -0x44t
+        -0x71t
+        0x52t
+        0x3et
+        -0x19t
+        0x27t
+        0x47t
+        0x2bt
+        -0x5t
+        -0x2et
+        0x2at
+        0x3t
+        -0x1et
+        0x68t
+        0x46t
+        0xet
+        -0x3bt
+        -0x5ct
+        0x79t
+        0x0t
+        -0x2et
+        0x1dt
+        0x65t
+        0x32t
+        -0x1dt
+        -0x5ct
+        0x5dt
+        0x12t
+        -0x5t
+        0x69t
+        0x48t
+        0xet
+        -0x4at
+        -0x42t
+        0x75t
+        0x67t
+        -0x17t
+        0x18t
+        0x51t
+        0x4dt
+        -0x1ct
+        -0x6bt
+        0x31t
+        0x20t
+        -0x27t
+        0x0t
+        0x50t
+        0x10t
+        -0x40t
+        -0x33t
+        0x27t
+        0x19t
+        -0x3dt
+        0x34t
+        0x73t
+        0x3ct
+        -0x36t
+        -0x2at
+        0x2bt
+        0x28t
+        -0x3et
+        0x37t
+        0x60t
+        0x21t
+        -0x37t
+        -0x37t
+        0x6et
+        0x37t
+        -0x5ct
+        0x1et
+        0x59t
+        0x4at
+        -0x44t
+        -0x52t
+        0x28t
+        0x15t
+        -0x2t
+        0x38t
+        0x40t
+        0x20t
+        -0x1bt
+        -0x58t
+        0x73t
+        0x33t
+        -0x5et
+        0x3ft
+        0x74t
+        0x3dt
+        -0x40t
+        -0x76t
+        0x6ct
+        0xbt
+        -0xet
+        0x2at
+        0x25t
+        0x1ft
+        -0x3t
+        -0x77t
+        0x66t
+        0x5t
+        -0x1et
+        0x67t
+        0x76t
+        0x9t
+        -0x19t
+        -0x56t
+        0x49t
+        0x27t
+        -0x10t
+        0x37t
+        0x75t
+        0x32t
+        -0x13t
+        -0x21t
+        0x2ft
+        0x1ct
+        -0x59t
+        0x64t
+        0x47t
+        0x23t
+        -0x25t
+        -0x7et
+        0x44t
+        0x28t
+        -0x30t
+        0x36t
+        0x41t
+        0xet
+        -0x4t
+        -0x2at
+        0x73t
+        0x1t
+        -0x19t
+        0x24t
+        0x48t
+        0xat
+        -0x3ct
+        -0x70t
+        0x31t
+        0x69t
+        -0x28t
+        0x39t
+        0x24t
+        0x0t
+        -0x3ct
+        -0x4et
+        0x4ct
+        0x64t
+        -0x15t
+        0x65t
+        0x39t
+        0x35t
+        -0x22t
+        -0x30t
+        0x67t
+        0x1ct
+        -0x35t
+        0x68t
+        0x4at
+        0x49t
+        -0x27t
+        -0x2dt
+        0x2bt
+        0x63t
+        -0x2bt
+        0x18t
+        0x70t
+        0x34t
+        -0x3ct
+        -0x44t
+        0x27t
+        0x62t
+        -0x2dt
+        0x19t
+        0x4at
+        0x2et
+        -0x16t
+        -0x52t
+        0x7dt
+        0x10t
+        -0x58t
+        0x24t
+        0x24t
+        0x3et
+        -0x18t
+        -0x55t
+        0x29t
+        0x24t
+        -0x46t
+        0x2t
+        0x54t
+        0x28t
+        -0x3bt
+        -0x5ct
+        0x79t
+        0x0t
+        -0x2et
+        0x21t
+        0x68t
+        0x2dt
+        -0x2at
+        -0x60t
+        0x68t
+        0x24t
+        -0x1at
+        0x31t
+        0x46t
+        0x10t
+        -0x2t
+        -0x2ct
+        0x74t
+        0x65t
+        -0x1dt
+        0x11t
+        0x5dt
+        0x28t
+        -0x11t
+        -0x37t
+        0x2et
+        0x0t
+        -0x28t
+        0x8t
+        0x45t
+        0x52t
+        -0x3at
+        -0x5ft
+        0x6ct
+        0x26t
+        -0x29t
+        0x5t
+        0x61t
+        0x0t
+        -0x3bt
+        -0x74t
+        0x69t
+        0x3ft
+        -0xdt
+        0x25t
+        0x53t
+        0x3at
+        -0x41t
+        -0x29t
+        0x50t
+        0x60t
+        -0xet
+        0x1at
+        0x60t
+        0x17t
+        -0x36t
+        -0x2dt
+        0x4ft
+        0x26t
+        -0x1at
+        0x3at
+        0x5dt
+        0x13t
+        -0x3at
+        -0x80t
+        0x31t
+        0x21t
+        -0x42t
+        0x3ft
+        0x7ft
+        0x1et
+        -0x38t
+        -0x59t
+        0x5ct
+        0x64t
+        -0x7t
+        0x31t
+        0x47t
+        0x3ft
+        -0x8t
+        -0x61t
+        0x72t
+        0x38t
+        -0x3ft
+        0x1ct
+        0x47t
+        0x3ct
+        -0x20t
+        -0x71t
+        0x2bt
+        0x60t
+        -0x17t
+        0x7bt
+        0x44t
+        0x31t
+        -0x3et
+        -0x7dt
+        0x76t
+        0x28t
+        -0x5et
+        0x66t
+        0x47t
+        0x35t
+        -0x7t
+        -0x61t
+        0x64t
+        0x63t
+        -0x1et
+        0x11t
+        0x40t
+        0x56t
+        -0x23t
+        -0x4at
+        0x53t
+        0x12t
+        -0x3t
+        0x7bt
+        0x51t
+        0x15t
+        -0x35t
+        -0x64t
+        0x27t
+        0x3et
+        -0x9t
+        0x3ft
+        0x20t
+        0x31t
+        -0x46t
+        -0x7et
+        0x67t
+        0x2bt
+        -0x3ct
+        0x12t
+        0x79t
+        0x2bt
+        -0x3ft
+        -0x6ft
+        0x2ft
+        0x7t
+        -0x26t
+        0x23t
+        0x23t
+        0xat
+        -0x4at
+        -0x6et
+        0x79t
+        0x0t
+        -0x59t
+        0x63t
+        0x7et
+        0x56t
+        -0x13t
+        -0x77t
+        0x6ft
+        0x66t
+        -0x30t
+        0x15t
+        0x39t
+        0x4et
+        -0xct
+        -0x7dt
+        0x26t
+        0x18t
+        -0x1dt
+        0x16t
+        0x4bt
+        0x29t
+        -0x5t
+        -0x41t
+        0x7ct
+        0x1ft
+        -0x3et
+        0x4t
+        0x57t
+        0xet
+        -0x3bt
+        -0x5ct
+        0x79t
+        0x0t
+        -0x2et
+        0x23t
+        0x5at
+        0x1bt
+        -0x1ct
+        -0x30t
+        0x59t
+        0x33t
+        -0x1ct
+        0x65t
+        0x43t
+        0xct
+        -0x21t
+        -0x62t
+        0x7ft
+        0x1at
+        -0x3ft
+        0x0t
+        0x75t
+        0x0t
+        -0x40t
+        -0x2et
+        0x76t
+        0x7et
+        -0x3bt
+        0x2t
+        0x42t
+        0x4ct
+        -0x4at
+        -0x74t
+        0x2et
+        0x2t
+        -0x60t
+        0x37t
+        0x75t
+        0x34t
+        -0x5t
+        -0x61t
+        0x5at
+        0x64t
+        -0x6t
+        0xat
+        0x54t
+        0x17t
+        -0x22t
+        -0x4at
+        0x2et
+        0xbt
+        -0x3bt
+        0x2t
+        0x65t
+        0x21t
+        -0x15t
+        -0x33t
+        0x7at
+        0x1ct
+        -0x1ct
+        0x9t
+        0x7ct
+        0x4at
+        -0x8t
+        -0x62t
+        0x79t
+        0x37t
+        -0x46t
+        0x28t
+        0x73t
+        0x3bt
+        -0x3ft
+        -0x33t
+        0x5bt
+        0x28t
+        -0x30t
+        0x18t
+        0x57t
+        0x52t
+        -0xct
+        -0x5ft
+        0x59t
+        0x15t
+        -0x2ct
+        0x3ft
+        0x7bt
+        0xdt
+        -0x39t
+        -0x60t
+        0x31t
+        0x3ct
+        -0x4t
+        0x32t
+        0x58t
+        0x35t
+        -0x7t
+        -0x37t
+        0x70t
+        0x10t
+        -0x2dt
+        0x27t
+        0x56t
+        0x14t
+        -0x34t
+        -0x60t
+        0x5bt
+        0x68t
+        -0x2at
+        0x7ft
+        0x4bt
+        0x3ct
+        -0x8t
+        -0x62t
+        0x27t
+        0x3at
+        -0x37t
+        0x69t
+        0x78t
+        0xet
+        -0x48t
+        -0x73t
+        0x2ct
+        0x14t
+        -0x3bt
+        0x17t
+        0x73t
+        0x3bt
+        -0x2at
+        -0x41t
+        0x2ft
+        0x67t
+        -0x1ft
+        0x1at
+        0x65t
+        0x21t
+        -0x37t
+        -0x33t
+        0x64t
+        0x1at
+        -0x23t
+        0x1t
+        0x47t
+        0x3ft
+        -0x3ft
+        -0x57t
+        0x2bt
+        0x62t
+        -0x3et
+        0x3ct
+        0x50t
+        0x30t
+        -0x15t
+        -0x21t
+        0x76t
+        0x25t
+        -0x58t
+        0x29t
+        0x5dt
+        0x31t
+        -0x1bt
+        -0x49t
+        0x5ft
+        0x5t
+        -0x26t
+        0x26t
+        0x68t
+        0x13t
+        -0x35t
+        -0x6bt
+        0x56t
+        0xbt
+        -0x20t
+        0x39t
+        0x7dt
+        0x1et
+        -0x4dt
+        -0x25t
+    .end array-data
+
+    :array_3
+    .array-data 1
+        0x12t
+        0x79t
+        -0x72t
+        -0x1at
+        0x1et
+        0x51t
+        -0x6ft
+        0x50t
+    .end array-data
+
+    :array_4
+    .array-data 1
+        -0x2et
+        -0x57t
+        0x59t
+        -0x22t
+        0x3bt
+        0x21t
+        0x1dt
+        -0x12t
+        -0x22t
+        -0x7dt
+        0x5ft
+        -0x6t
+        0x48t
+        0x2ct
+        0x17t
+        -0x11t
+        -0x22t
+        -0x79t
+        0x59t
+        -0x29t
+        0x6dt
+        0x29t
+        0x12t
+        -0x3ft
+        -0x18t
+        -0x4bt
+        0x5bt
+        -0x1t
+        0x51t
+        0x74t
+        0x1ft
+        -0x1at
+        -0x2et
+        -0x5ft
+        0x20t
+        -0x26t
+        0x4at
+        0x8t
+        0x2ft
+        -0x16t
+        -0x34t
+        -0x57t
+        0x72t
+        -0x52t
+        0x4dt
+        0xat
+        0x1bt
+        -0x11t
+        -0x24t
+        -0x69t
+        0x45t
+        -0x24t
+        0x44t
+        0x18t
+        0x29t
+        -0x2bt
+        -0x26t
+        -0x5ct
+        0x51t
+        -0x2et
+        0x4bt
+        0x3ct
+        0x10t
+        -0x5t
+        -0x23t
+        -0x5ft
+        0x7ft
+        -0x30t
+        0x4bt
+        0x6at
+        0x32t
+        -0x8t
+        -0x2at
+        -0x5bt
+        0x68t
+        -0x13t
+        0x6dt
+        0x1ct
+        0xbt
+        -0x2bt
+        -0x28t
+        -0x5ct
+        0x51t
+        -0x36t
+        0x4bt
+        0x3ct
+        0x10t
+        -0x5t
+        -0x23t
+        -0x5ft
+        0x5dt
+        -0x30t
+        0x4dt
+        0x6at
+        0x32t
+        -0x8t
+        -0x2at
+        -0x5bt
+        0x68t
+        -0x13t
+        0x6dt
+        0x1ct
+        0xbt
+        -0x36t
+        -0x36t
+        -0x73t
+        0x46t
+        -0x12t
+        0x53t
+        0xct
+        0x18t
+        -0x29t
+        -0x3bt
+        -0x4ct
+        0x51t
+        -0x6t
+        0x4ft
+        0x2ct
+        0x6et
+        -0x2ct
+        -0x2ft
+        -0x76t
+        0x51t
+        -0x1bt
+        0x44t
+        0x1ft
+        0x1bt
+        -0x26t
+        -0x2et
+        -0x5ct
+        0x51t
+        -0x16t
+        0x44t
+        0x1ft
+        0x1ct
+        -0x34t
+        -0x28t
+        -0x5ft
+        0x28t
+        -0x1ct
+        0x44t
+        0x1ft
+        0xbt
+        -0x61t
+        -0x2et
+        -0x5ct
+        0x55t
+        -0x16t
+        0x44t
+        0xft
+        0x1ft
+        -0x26t
+        -0x2et
+        -0x5ct
+        0x51t
+        -0x16t
+        0x44t
+        0x1dt
+        0x31t
+        -0x26t
+        -0x2dt
+        -0x5ct
+        0x55t
+        -0x34t
+        0x44t
+        0x1at
+        0x6at
+        -0x16t
+        -0x22t
+        -0x2ft
+        0x45t
+        -0x28t
+        0x4at
+        0x3ct
+        0x29t
+        -0x1bt
+        -0x38t
+        -0x4at
+        0x41t
+        -0x6t
+        0x5dt
+        0x1ct
+        0x32t
+        -0x63t
+        -0x3bt
+        -0x4ct
+        0x55t
+        -0x3ct
+        0x44t
+        0x19t
+        0x7t
+        -0x16t
+        -0x22t
+        -0x2ft
+        0x45t
+        -0x28t
+        0x48t
+        0x2ct
+        0x29t
+        -0x3t
+        -0x38t
+        -0x4at
+        0x41t
+        -0x6t
+        0x5dt
+        0x1ct
+        0x32t
+        -0x63t
+        -0x3bt
+        -0x4dt
+        0x52t
+        -0x32t
+        0x53t
+        0xct
+        0x26t
+        -0x3ft
+        -0x3at
+        -0x48t
+        0x5et
+        -0xft
+        0x44t
+        0x12t
+        0x17t
+        -0x11t
+        -0x2at
+        -0x76t
+        0x51t
+        -0x2dt
+        0x4bt
+        0x3ct
+        0x35t
+        -0x24t
+        -0x9t
+        -0x75t
+        0x79t
+        -0x26t
+        0x30t
+        0x2ct
+        0x6et
+        -0x11t
+        -0x22t
+        -0x4ft
+        0x55t
+        -0x25t
+        0x48t
+        0x1at
+        0x11t
+        -0x12t
+        -0x22t
+        -0x4ft
+        0x28t
+        -0x24t
+        0x44t
+        0x12t
+        0x17t
+        -0x11t
+        -0x24t
+        -0x79t
+        0x5bt
+        -0x22t
+        0x48t
+        0xat
+        0x1bt
+        -0x14t
+        -0x1at
+        -0x5dt
+        0x42t
+        -0x14t
+        0x40t
+        0x35t
+        0x34t
+        -0x36t
+        -0x35t
+        -0x5at
+        0x5et
+        -0x18t
+        0x79t
+        0x6at
+        0x16t
+        -0x20t
+        -0xat
+        -0x67t
+        0x73t
+        -0x3bt
+        0x78t
+        0x10t
+        0x6dt
+        -0x1bt
+        -0xft
+        -0x5bt
+        0x48t
+        -0x39t
+        0x7at
+        0x6bt
+        0x68t
+        -0x25t
+        -0x16t
+        -0x5ct
+        0x61t
+        -0x57t
+        0x59t
+        0x1et
+        0x2dt
+        -0x1t
+        -0xet
+        -0x5dt
+        0x4at
+        -0x10t
+        0x79t
+        0x13t
+        0x68t
+        -0x62t
+        -0x31t
+        -0x4at
+        0x3bt
+        -0x10t
+        0x26t
+        0x2dt
+        0x32t
+        -0x3ct
+        -0xct
+        -0x6et
+        0x74t
+        -0x17t
+        0x3ft
+        0x12t
+        0x27t
+        -0x38t
+        -0x36t
+        -0x30t
+        0x24t
+        -0x27t
+        0x45t
+        0x19t
+        0x29t
+        -0x27t
+        -0x3bt
+        -0x4ft
+        0x25t
+        -0x39t
+        0x79t
+        0x2ct
+        0x1bt
+        -0x66t
+        -0x3at
+        -0x53t
+        0x21t
+        -0xct
+        0x4bt
+        0x23t
+        0x2bt
+        -0x68t
+        -0x3bt
+        -0x4et
+        0x5dt
+        -0x29t
+        0x42t
+        0x18t
+        0x67t
+        -0x1ct
+        -0x34t
+        -0x35t
+        0x3bt
+        -0xat
+        0x3ft
+        0x6bt
+        0x15t
+        -0x2ct
+        -0x4ct
+        -0x5bt
+        0x7ct
+        -0x7t
+        0x4bt
+        0x63t
+        0x2et
+        -0x3et
+        -0xbt
+        -0x79t
+        0x45t
+        -0x2ft
+        0x5bt
+        0x1ct
+        0x75t
+        -0x3bt
+        -0x54t
+        -0x30t
+        0x24t
+        -0x55t
+        0x48t
+        0x68t
+        0x3ct
+        -0x1ft
+        -0x9t
+        -0x4et
+        0x44t
+        -0x3ct
+        0x7ft
+        0x30t
+        0x37t
+        -0x34t
+        -0x3at
+        -0x47t
+        0x64t
+        -0x3ct
+        0x31t
+        0x2et
+        0x38t
+        -0x66t
+        -0xat
+        -0x55t
+        0x71t
+        -0x2ft
+        0x44t
+        0x38t
+        0x2et
+        -0x18t
+        -0x2ft
+        -0x5dt
+        0x7ft
+        -0x14t
+        0x7ft
+        0x13t
+        0x3at
+        -0x3ft
+        -0x5at
+        -0x4et
+        0x56t
+        -0x53t
+        0x5at
+        0x1et
+        0x6t
+        -0x63t
+        -0x32t
+        -0x67t
+        0x58t
+        -0x26t
+        0x60t
+        0x34t
+        0x2ct
+        -0x14t
+        -0xft
+        -0x6at
+        0x25t
+        -0x39t
+        0x58t
+        0x2et
+        0x1at
+        -0x31t
+        -0x12t
+        -0x28t
+        0x54t
+        -0x4t
+        0x65t
+        0x68t
+        0x71t
+        -0x20t
+        -0x27t
+        -0x2ct
+        0x26t
+        -0xft
+        0x5ct
+        0x14t
+        0x3bt
+        -0x61t
+        -0x3t
+        -0x7dt
+        0x42t
+        -0x12t
+        0x3bt
+        0x6ct
+        0x32t
+        -0x7t
+        -0x54t
+        -0x68t
+        0x43t
+        -0x58t
+        0x3bt
+        0x13t
+        0x69t
+        -0x61t
+        -0x29t
+        -0x6bt
+        0x54t
+        -0xft
+        0x62t
+        0xbt
+        0x30t
+        -0x27t
+        -0x2at
+        -0x7at
+        0x5ft
+        -0x15t
+        0x60t
+        0x19t
+        0x38t
+        -0x2t
+        -0xct
+        -0x7et
+        0x27t
+        -0x2ct
+        0x3ct
+        0x70t
+        0x33t
+        -0x61t
+        -0x51t
+        -0x7et
+        0x59t
+        -0x1ct
+        0x4bt
+        0x6bt
+        0x10t
+        -0x2ct
+        -0x19t
+        -0x46t
+        0x66t
+        -0x5t
+        0x3bt
+        0x22t
+        0x24t
+        -0x32t
+        -0x59t
+        -0x56t
+        0x77t
+        -0x3bt
+        0x73t
+        0x9t
+        0x3at
+        -0x68t
+        -0x4ct
+        -0x6at
+        0x76t
+        -0x55t
+        0x63t
+        0x6at
+        0x3ct
+        -0x64t
+        -0x29t
+        -0x6at
+        0x76t
+        -0x53t
+        0x42t
+        0x10t
+        0x6t
+        -0x11t
+        -0x17t
+        -0x2ct
+        0x51t
+        -0x56t
+        0x4et
+        0x9t
+        0x3ct
+        -0x37t
+        -0x5t
+        -0x53t
+        0x7et
+        -0x37t
+        0x7at
+        0x39t
+        0xdt
+        -0x1et
+        -0x14t
+        -0x6et
+        0x24t
+        -0x12t
+        0x5dt
+        0x2at
+        0x36t
+        -0x23t
+        -0x58t
+        -0x66t
+        0x55t
+        -0x14t
+        0x4dt
+        0x22t
+        0x14t
+        -0x12t
+        -0x27t
+        -0x6dt
+        0x44t
+        -0x7t
+        0x7at
+        0x30t
+        0x13t
+        -0x64t
+        -0x2at
+        -0x7et
+        0x42t
+        -0x10t
+        0x71t
+        0x17t
+        0x6bt
+        -0x27t
+        -0x53t
+        -0x4ft
+        0x4at
+        -0x21t
+        0x22t
+        0x31t
+        0x68t
+        -0x9t
+        -0x4t
+        -0x27t
+        0x41t
+        -0x32t
+        0x62t
+        0xat
+        0x17t
+        -0x17t
+        -0x22t
+        -0x4ft
+        0x51t
+        -0x21t
+        0x44t
+        0x1at
+        0x6et
+        -0x16t
+        -0x24t
+        -0x4dt
+        0x61t
+        -0x26t
+        0x5at
+        0x12t
+        0x3ct
+        -0x62t
+        -0x25t
+        -0x4ft
+        0x55t
+        -0x21t
+        0x4at
+        0x2ct
+        0xbt
+        -0x14t
+        -0x22t
+        -0x2ct
+        0x59t
+        -0x21t
+        0x48t
+        0xat
+        0x1dt
+        -0x1et
+        -0xbt
+        -0x4at
+        0x63t
+        -0x2et
+        0x5et
+        0x63t
+        0x6ct
+        -0x62t
+        -0x57t
+        -0x4ct
+        0x57t
+        -0x5t
+        0x60t
+        0x2t
+        0xdt
+        -0x2t
+        -0x15t
+        -0x49t
+        0x5et
+        -0x4at
+        0x67t
+        0x16t
+        0x2at
+        -0x6ct
+        -0x26t
+        -0x6dt
+        0x5at
+        -0x54t
+        0x66t
+        0x12t
+        0x27t
+        -0x34t
+        -0x13t
+        -0x73t
+        0x43t
+        -0x3ct
+        0x39t
+        0x3t
+        0x16t
+        -0x35t
+        -0x35t
+        -0x6at
+        0x66t
+        -0x1ct
+        0x53t
+        0x3dt
+        0x16t
+        -0x25t
+        -0x3bt
+        -0x76t
+        0x47t
+        -0x28t
+        0x50t
+        0x13t
+        0x2bt
+        -0x31t
+        -0x6t
+        -0x2bt
+        0x23t
+        -0x55t
+        0x48t
+        0x6dt
+        0x17t
+        -0x12t
+        -0x58t
+        -0x66t
+        0x22t
+        -0x25t
+        0x53t
+        0x19t
+        0x37t
+        -0x9t
+        -0x36t
+        -0x49t
+        0x6at
+        -0x2ct
+        0x5ft
+        0x63t
+        0x12t
+        -0x3bt
+        -0x58t
+        -0x68t
+        0x3bt
+        -0x2at
+        0x38t
+        0x11t
+        0x28t
+        -0x16t
+        -0x31t
+        -0x50t
+        0x61t
+        -0x6t
+        0x64t
+        0x1dt
+        0x3dt
+        -0x21t
+        -0xct
+        -0x78t
+        0x58t
+        -0xet
+        0x50t
+        0x8t
+        0xft
+        -0x68t
+        -0x17t
+        -0x6ct
+        0x20t
+        -0xat
+        0x31t
+        0x74t
+        0x6at
+        -0x1ct
+        -0x4ct
+        -0x48t
+        0x28t
+        -0x2ct
+        0x5et
+        0x22t
+        0x6at
+        -0x3t
+        -0x3bt
+        -0x67t
+        0x5et
+        -0x13t
+        0x26t
+        0x38t
+        0x24t
+        -0x14t
+        -0x5t
+        -0x5bt
+        0x4at
+        -0x56t
+        0x6dt
+        0x6ft
+        0xbt
+        -0x8t
+        -0x2t
+        -0x4et
+        0x4at
+        -0x38t
+        0x4dt
+        0x3ft
+        0x1ft
+        -0x1t
+        -0x12t
+        -0x7at
+        0x22t
+        -0x9t
+        0x3ct
+        0x2t
+        0x2dt
+        -0x61t
+        -0x8t
+        -0x54t
+        0x22t
+        -0x3bt
+        0x7at
+        0x2dt
+        0xat
+        -0x24t
+        -0x1bt
+        -0x7ft
+        0x74t
+        -0x2ct
+        0x5ft
+        0x35t
+        0xdt
+        -0x2t
+        -0x4ct
+        -0x6ft
+        0x53t
+        -0x3bt
+        0x5et
+        0x1t
+        0x3bt
+        -0x3et
+        -0x6t
+        -0x2et
+        0x7ct
+        -0x16t
+        0x71t
+        0x2dt
+        0x6at
+        -0x2t
+        -0x50t
+        -0x6ft
+        0x51t
+        -0x28t
+        0x6bt
+        0x12t
+        0x1dt
+        -0x8t
+        -0x22t
+        -0x75t
+        0x54t
+        -0x19t
+        0x7et
+        0x13t
+        0x2at
+        -0x12t
+        -0x26t
+        -0x5bt
+        0x49t
+        -0x58t
+        0x78t
+        0x30t
+        0x8t
+        -0x1at
+        -0x6t
+        -0x76t
+        0x5at
+        -0x2dt
+        0x39t
+        0x13t
+        0x35t
+        -0x19t
+        -0xat
+        -0x6ct
+        0x79t
+        -0x2bt
+        0x40t
+        0x2ct
+        0x34t
+        -0x27t
+        -0x14t
+        -0x4ft
+        0x61t
+        -0x24t
+        0x6et
+        0x38t
+        0x6at
+        -0x12t
+        -0x6t
+        -0x5dt
+        0x7ft
+        -0x2et
+        0x40t
+        0x1ft
+        0x8t
+        -0x3et
+        -0x5at
+        -0x52t
+        0x56t
+        -0x18t
+        0x40t
+        0x6at
+        0x3ct
+        -0x12t
+        -0x56t
+        -0x70t
+        0x5ft
+        -0x39t
+        0x5bt
+        0x31t
+        0x1ft
+        -0x63t
+        -0x31t
+        -0x7bt
+        0x5ct
+        -0x16t
+        0x26t
+        0xat
+        0x12t
+        -0x6bt
+        -0xat
+        -0x6ft
+        0x3ft
+        -0x2ct
+        0x60t
+        0x8t
+        0x3dt
+        -0x7et
+        -0x11t
+        -0x69t
+        0x5bt
+        -0x8t
+        0x3bt
+        0x6at
+        0x3dt
+        -0x21t
+        -0x2ct
+        -0x72t
+        0x61t
+        -0xft
+        0x53t
+        0x12t
+        0x10t
+        -0x3dt
+        -0x57t
+        -0x6et
+        0x62t
+        -0x52t
+        0x3ft
+        0x22t
+        0x29t
+        -0x35t
+        -0x2bt
+        -0x50t
+        0x43t
+        -0x13t
+        0x4at
+        0x6ct
+        0x33t
+        -0x6bt
+        -0x9t
+        -0x50t
+        0x76t
+        -0xct
+        0x51t
+        0x29t
+        0x7t
+        -0x35t
+        -0x39t
+        -0x68t
+        0x7at
+        -0x29t
+        0x3ct
+        0x6et
+        0x15t
+        -0x39t
+        -0x10t
+        -0x4bt
+        0x77t
+        -0x3ct
+        0x3at
+        0x1t
+        0x29t
+        -0x36t
+        -0x39t
+        -0x47t
+        0x27t
+        -0x17t
+        0x6et
+        0x2ft
+        0x11t
+        -0x31t
+        -0xct
+        -0x53t
+        0x21t
+        -0x22t
+    .end array-data
+
+    :array_5
+    .array-data 1
+        -0x61t
+        -0x20t
+        0x10t
+        -0x63t
+        0x9t
+        0x5bt
+        0x5et
+        -0x53t
+    .end array-data
+.end method
+
+.method private constructor <init>()V
+    .locals 0
+
+    .line 27
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+.method private final getCert()Ljava/security/cert/X509Certificate;
+    .locals 1
+
+    .line 44
+    sget-object v0, Lcom/softworks/ytlite/patcher/ApkSigner;->cert$delegate:Lkotlin/Lazy;
+
+    invoke-interface {v0}, Lkotlin/Lazy;->getValue()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/security/cert/X509Certificate;
+
+    return-object v0
+.end method
+
+.method private final getPrivateKey()Ljava/security/PrivateKey;
+    .locals 3
+
+    .line 39
+    sget-object v0, Lcom/softworks/ytlite/patcher/ApkSigner;->privateKey$delegate:Lkotlin/Lazy;
+
+    invoke-interface {v0}, Lkotlin/Lazy;->getValue()Ljava/lang/Object;
+
+    move-result-object v0
+
+    const/16 v1, 0xd
+
+    new-array v1, v1, [B
+
+    fill-array-data v1, :array_0
+
+    const/16 v2, 0x8
+
+    new-array v2, v2, [B
+
+    fill-array-data v2, :array_1
+
+    invoke-static {v1, v2}, Lcom/softworks/ytlite/StringFog;->decrypt([B[B)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast v0, Ljava/security/PrivateKey;
+
+    return-object v0
+
+    :array_0
+    .array-data 1
+        -0x17t
+        0x3t
+        -0x51t
+        0x67t
+        0x1ft
+        0x56t
+        -0x3ct
+        0x7t
+        -0x5at
+        0x48t
+        -0xbt
+        0x1ft
+        0x57t
+    .end array-data
+
+    nop
+
+    :array_1
+    .array-data 1
+        -0x72t
+        0x66t
+        -0x25t
+        0x31t
+        0x7et
+        0x3at
+        -0x4ft
+        0x62t
+    .end array-data
+.end method
+
+
+# virtual methods
+.method public final certDigestSha256()[B
+    .locals 3
+
+    .line 53
+    const/4 v0, 0x7
+
+    new-array v0, v0, [B
+
+    fill-array-data v0, :array_0
+
+    const/16 v1, 0x8
+
+    new-array v2, v1, [B
+
+    fill-array-data v2, :array_1
+
+    invoke-static {v0, v2}, Lcom/softworks/ytlite/StringFog;->decrypt([B[B)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v0}, Ljava/security/MessageDigest;->getInstance(Ljava/lang/String;)Ljava/security/MessageDigest;
+
+    move-result-object v0
+
+    invoke-direct {p0}, Lcom/softworks/ytlite/patcher/ApkSigner;->getCert()Ljava/security/cert/X509Certificate;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/security/cert/X509Certificate;->getEncoded()[B
+
+    move-result-object v2
+
+    invoke-virtual {v0, v2}, Ljava/security/MessageDigest;->digest([B)[B
+
+    move-result-object v0
+
+    const/16 v2, 0xb
+
+    new-array v2, v2, [B
+
+    fill-array-data v2, :array_2
+
+    new-array v1, v1, [B
+
+    fill-array-data v1, :array_3
+
+    invoke-static {v2, v1}, Lcom/softworks/ytlite/StringFog;->decrypt([B[B)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+
+    return-object v0
+
+    nop
+
+    :array_0
+    .array-data 1
+        0x1ct
+        0x3at
+        0x5et
+        0x71t
+        -0x1t
+        -0x7at
+        -0x16t
+    .end array-data
+
+    :array_1
+    .array-data 1
+        0x4ft
+        0x72t
+        0x1ft
+        0x5ct
+        -0x33t
+        -0x4dt
+        -0x24t
+        -0x36t
+    .end array-data
+
+    :array_2
+    .array-data 1
+        0x42t
+        0x6dt
+        -0x66t
+        -0x2dt
+        0xbt
+        -0x78t
+        -0x45t
+        -0x19t
+        0x8t
+        0x2at
+        -0x2ct
+    .end array-data
+
+    :array_3
+    .array-data 1
+        0x26t
+        0x4t
+        -0x3t
+        -0x4at
+        0x78t
+        -0x4t
+        -0x6dt
+        -0x37t
+    .end array-data
+.end method
+
+.method public final sign(Landroid/content/Context;Ljava/io/File;Ljava/io/File;)Z
+    .locals 8
+    .param p1, "context"    # Landroid/content/Context;
+    .param p2, "unsignedApk"    # Ljava/io/File;
+    .param p3, "signedApk"    # Ljava/io/File;
+
+    const/4 v0, 0x7
+
+    new-array v0, v0, [B
+
+    fill-array-data v0, :array_0
+
+    const/16 v1, 0x8
+
+    new-array v2, v1, [B
+
+    fill-array-data v2, :array_1
+
+    invoke-static {v0, v2}, Lcom/softworks/ytlite/StringFog;->decrypt([B[B)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const/16 v0, 0xb
+
+    new-array v2, v0, [B
+
+    fill-array-data v2, :array_2
+
+    new-array v3, v1, [B
+
+    fill-array-data v3, :array_3
+
+    invoke-static {v2, v3}, Lcom/softworks/ytlite/StringFog;->decrypt([B[B)Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-static {p2, v2}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const/16 v2, 0x9
+
+    new-array v2, v2, [B
+
+    fill-array-data v2, :array_4
+
+    new-array v3, v1, [B
+
+    fill-array-data v3, :array_5
+
+    invoke-static {v2, v3}, Lcom/softworks/ytlite/StringFog;->decrypt([B[B)Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-static {p3, v2}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    .line 59
+    nop
+
+    .line 60
+    :try_start_0
+    sget-object v2, Lcom/softworks/ytlite/patcher/LogFile;->INSTANCE:Lcom/softworks/ytlite/patcher/LogFile;
+
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v4, "apksig start: "
+
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    invoke-virtual {v3, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v2, p1, v3}, Lcom/softworks/ytlite/patcher/LogFile;->i(Landroid/content/Context;Ljava/lang/String;)V
+
+    .line 61
+    new-instance v2, Lcom/android/apksig/ApkSigner$SignerConfig$Builder;
+
+    .line 62
+    const/16 v3, 0xa
+
+    new-array v3, v3, [B
+
+    fill-array-data v3, :array_6
+
+    new-array v4, v1, [B
+
+    fill-array-data v4, :array_7
+
+    invoke-static {v3, v4}, Lcom/softworks/ytlite/StringFog;->decrypt([B[B)Ljava/lang/String;
+
+    move-result-object v3
+
+    .line 63
+    invoke-direct {p0}, Lcom/softworks/ytlite/patcher/ApkSigner;->getPrivateKey()Ljava/security/PrivateKey;
+
+    move-result-object v4
+
+    .line 64
+    invoke-direct {p0}, Lcom/softworks/ytlite/patcher/ApkSigner;->getCert()Ljava/security/cert/X509Certificate;
+
+    move-result-object v5
+
+    invoke-static {v5}, Lkotlin/collections/CollectionsKt;->listOf(Ljava/lang/Object;)Ljava/util/List;
+
+    move-result-object v5
+
+    .line 61
+    invoke-direct {v2, v3, v4, v5}, Lcom/android/apksig/ApkSigner$SignerConfig$Builder;-><init>(Ljava/lang/String;Ljava/security/PrivateKey;Ljava/util/List;)V
+
+    .line 65
+    invoke-virtual {v2}, Lcom/android/apksig/ApkSigner$SignerConfig$Builder;->build()Lcom/android/apksig/ApkSigner$SignerConfig;
+
+    move-result-object v2
+
+    .line 61
+    nop
+
+    .line 67
+    .local v2, "signerConfig":Lcom/android/apksig/ApkSigner$SignerConfig;
+    new-instance v3, Lcom/android/apksig/ApkSigner$Builder;
+
+    invoke-static {v2}, Lkotlin/collections/CollectionsKt;->listOf(Ljava/lang/Object;)Ljava/util/List;
+
+    move-result-object v4
+
+    invoke-direct {v3, v4}, Lcom/android/apksig/ApkSigner$Builder;-><init>(Ljava/util/List;)V
+
+    .line 68
+    invoke-virtual {v3, p2}, Lcom/android/apksig/ApkSigner$Builder;->setInputApk(Ljava/io/File;)Lcom/android/apksig/ApkSigner$Builder;
+
+    move-result-object v3
+
+    .line 69
+    invoke-virtual {v3, p3}, Lcom/android/apksig/ApkSigner$Builder;->setOutputApk(Ljava/io/File;)Lcom/android/apksig/ApkSigner$Builder;
+
+    move-result-object v3
+
+    .line 70
+    const/16 v4, 0x15
+
+    invoke-virtual {v3, v4}, Lcom/android/apksig/ApkSigner$Builder;->setMinSdkVersion(I)Lcom/android/apksig/ApkSigner$Builder;
+
+    move-result-object v3
+
+    .line 71
+    const/4 v4, 0x1
+
+    invoke-virtual {v3, v4}, Lcom/android/apksig/ApkSigner$Builder;->setV1SigningEnabled(Z)Lcom/android/apksig/ApkSigner$Builder;
+
+    move-result-object v3
+
+    .line 72
+    invoke-virtual {v3, v4}, Lcom/android/apksig/ApkSigner$Builder;->setV2SigningEnabled(Z)Lcom/android/apksig/ApkSigner$Builder;
+
+    move-result-object v3
+
+    .line 73
+    invoke-virtual {v3, v4}, Lcom/android/apksig/ApkSigner$Builder;->setV3SigningEnabled(Z)Lcom/android/apksig/ApkSigner$Builder;
+
+    move-result-object v3
+
+    .line 74
+    invoke-virtual {v3}, Lcom/android/apksig/ApkSigner$Builder;->build()Lcom/android/apksig/ApkSigner;
+
+    move-result-object v3
+
+    .line 75
+    invoke-virtual {v3}, Lcom/android/apksig/ApkSigner;->sign()V
+
+    .line 77
+    sget-object v3, Lcom/softworks/ytlite/patcher/LogFile;->INSTANCE:Lcom/softworks/ytlite/patcher/LogFile;
+
+    const/16 v5, 0x19
+
+    new-array v6, v5, [B
+
+    fill-array-data v6, :array_8
+
+    new-array v7, v1, [B
+
+    fill-array-data v7, :array_9
+
+    invoke-static {v6, v7}, Lcom/softworks/ytlite/StringFog;->decrypt([B[B)Ljava/lang/String;
+
+    move-result-object v6
+
+    invoke-virtual {v3, p1, v6}, Lcom/softworks/ytlite/patcher/LogFile;->i(Landroid/content/Context;Ljava/lang/String;)V
+
+    .line 78
+    sget-object v3, Lcom/softworks/ytlite/patcher/ApkSigner;->TAG:Ljava/lang/String;
+
+    new-array v5, v5, [B
+
+    fill-array-data v5, :array_a
+
+    new-array v6, v1, [B
+
+    fill-array-data v6, :array_b
+
+    invoke-static {v5, v6}, Lcom/softworks/ytlite/StringFog;->decrypt([B[B)Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-static {v3, v5}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    .line 79
+    nop
+
+    .end local v2    # "signerConfig":Lcom/android/apksig/ApkSigner$SignerConfig;
+    goto :goto_0
+
+    .line 80
+    :catchall_0
+    move-exception v2
+
+    .line 81
+    .local v2, "t":Ljava/lang/Throwable;
+    sget-object v3, Lcom/softworks/ytlite/patcher/LogFile;->INSTANCE:Lcom/softworks/ytlite/patcher/LogFile;
+
+    invoke-virtual {v2}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
+
+    move-result-object v4
+
+    new-instance v5, Ljava/lang/StringBuilder;
+
+    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v6, "sign failed: "
+
+    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v5
+
+    invoke-virtual {v5, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-virtual {v3, p1, v4}, Lcom/softworks/ytlite/patcher/LogFile;->e(Landroid/content/Context;Ljava/lang/String;)V
+
+    .line 82
+    sget-object v3, Lcom/softworks/ytlite/patcher/ApkSigner;->TAG:Ljava/lang/String;
+
+    new-array v0, v0, [B
+
+    fill-array-data v0, :array_c
+
+    new-array v1, v1, [B
+
+    fill-array-data v1, :array_d
+
+    invoke-static {v0, v1}, Lcom/softworks/ytlite/StringFog;->decrypt([B[B)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v3, v0, v2}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    .line 83
+    invoke-virtual {p3}, Ljava/io/File;->delete()Z
+
+    .line 84
+    const/4 v4, 0x0
+
+    .line 59
+    .end local v2    # "t":Ljava/lang/Throwable;
+    :goto_0
+    return v4
+
+    nop
+
+    :array_0
+    .array-data 1
+        0x4ft
+        0x28t
+        0x5ct
+        0x34t
+        0x25t
+        -0x6at
+        0x20t
+    .end array-data
+
+    :array_1
+    .array-data 1
+        0x2ct
+        0x47t
+        0x32t
+        0x40t
+        0x40t
+        -0x12t
+        0x54t
+        -0x5dt
+    .end array-data
+
+    :array_2
+    .array-data 1
+        0x73t
+        0x2at
+        0x31t
+        0x7t
+        0x2bt
+        -0x5bt
+        -0x39t
+        0x54t
+        0x47t
+        0x34t
+        0x29t
+    .end array-data
+
+    :array_3
+    .array-data 1
+        0x6t
+        0x44t
+        0x42t
+        0x6et
+        0x4ct
+        -0x35t
+        -0x5et
+        0x30t
+    .end array-data
+
+    :array_4
+    .array-data 1
+        0x34t
+        -0x63t
+        0x47t
+        0x7t
+        -0x5bt
+        -0x4t
+        -0xdt
+        -0x74t
+        0x2ct
+    .end array-data
+
+    nop
+
+    :array_5
+    .array-data 1
+        0x47t
+        -0xct
+        0x20t
+        0x69t
+        -0x40t
+        -0x68t
+        -0x4et
+        -0x4t
+    .end array-data
+
+    :array_6
+    .array-data 1
+        -0x4t
+        -0x65t
+        0x48t
+        0x41t
+        0x60t
+        0x45t
+        0x37t
+        -0x4at
+        -0x20t
+        -0x63t
+    .end array-data
+
+    nop
+
+    :array_7
+    .array-data 1
+        -0x7bt
+        -0x11t
+        0x17t
+        0x31t
+        0x1t
+        0x31t
+        0x54t
+        -0x22t
+    .end array-data
+
+    :array_8
+    .array-data 1
+        0x6ct
+        -0xdt
+        0x7bt
+        -0x66t
+        0x6bt
+        0x53t
+        -0x17t
+        0x65t
+        0x3ct
+        -0x54t
+        0x66t
+        -0x25t
+        0x2dt
+        0x42t
+        -0x6t
+        0x33t
+        0x7et
+        -0x16t
+        0x77t
+        -0x79t
+        0x67t
+        0x50t
+        -0x17t
+        0x5ct
+        0x46t
+    .end array-data
+
+    nop
+
+    :array_9
+    .array-data 1
+        0xdt
+        -0x7dt
+        0x10t
+        -0x17t
+        0x2t
+        0x34t
+        -0x37t
+        0x13t
+    .end array-data
+
+    :array_a
+    .array-data 1
+        -0x68t
+        -0x35t
+        -0x35t
+        -0x74t
+        0x72t
+        -0x6t
+        -0xbt
+        0x70t
+        -0x38t
+        -0x6ct
+        -0x2at
+        -0x33t
+        0x34t
+        -0x15t
+        -0x1at
+        0x26t
+        -0x76t
+        -0x2et
+        -0x39t
+        -0x6ft
+        0x7et
+        -0x7t
+        -0xbt
+        0x49t
+        -0x4et
+    .end array-data
+
+    nop
+
+    :array_b
+    .array-data 1
+        -0x7t
+        -0x45t
+        -0x60t
+        -0x1t
+        0x1bt
+        -0x63t
+        -0x2bt
+        0x6t
+    .end array-data
+
+    :array_c
+    .array-data 1
+        0x55t
+        0x7at
+        -0x32t
+        -0x6ct
+        0x5bt
+        -0x2at
+        -0x73t
+        -0x26t
+        0x4at
+        0x76t
+        -0x33t
+    .end array-data
+
+    :array_d
+    .array-data 1
+        0x26t
+        0x13t
+        -0x57t
+        -0x6t
+        0x7bt
+        -0x50t
+        -0x14t
+        -0x4dt
+    .end array-data
+.end method

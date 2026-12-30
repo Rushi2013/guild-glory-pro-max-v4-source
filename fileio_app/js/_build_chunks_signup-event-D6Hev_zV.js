@@ -1,0 +1,4 @@
+import{t as s}from"./auth-intent-PjHXjVsQ.js";import{c as i}from"./gtag-D7lj3LHD.js";const e="lw_signup",c=o=>{const t=document.cookie.split("; ").find(n=>n.startsWith(`${o}=`));return t?decodeURIComponent(t.slice(o.length+1)):null},r=o=>`.${o.split(".").slice(-2).join(".")}`,u=()=>{const o=c(e);if(o===null)return;for(const n of[r(window.location.hostname),""])document.cookie=`${e}=; Max-Age=0; Path=/${n?`; Domain=${n}`:""}`;const t=s();i("sign_up",{method:/^[a-z_]{1,20}$/.test(o)?o:"unknown",...t?{checkout_reason:t}:{}})};export{u as r};
+!function(){try{var e="undefined"!=typeof window?window:"undefined"!=typeof global?global:"undefined"!=typeof self?self:{},n=(new Error).stack;n&&(e._sentryDebugIds=e._sentryDebugIds||{},e._sentryDebugIds[n]="3600cd49-9f65-5ece-81c1-fc9b811c9761")}catch(e){}}()
+//# debugId=3600cd49-9f65-5ece-81c1-fc9b811c9761
+//# sourceMappingURL=signup-event-D6Hev_zV.js.map

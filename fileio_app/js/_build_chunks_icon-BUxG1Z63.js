@@ -1,0 +1,4 @@
+import{j as m}from"./jsx-runtime-D_zvdyIk.js";import{v as a}from"./chunk-6KYCQHYJ-DySpABDv.js";import{c}from"./index-C4Y2-o1h.js";const g=a.memo(a.forwardRef(function(o,t){const{children:u,className:n,monochrome:e=!0,url:r,...s}=o;return m.jsx("span",{ref:t,style:e?{maskImage:`url(${r})`,WebkitMaskImage:`url(${r})`}:{backgroundImage:`url(${r})`},className:c("default:block default:flex-none",{"default:bg-current":e,"mask-center mask-contain mask-no-repeat":e,"bg-no-repeat bg-contain bg-center":!e},n),...s})}));export{g as I};
+!function(){try{var e="undefined"!=typeof window?window:"undefined"!=typeof global?global:"undefined"!=typeof self?self:{},n=(new Error).stack;n&&(e._sentryDebugIds=e._sentryDebugIds||{},e._sentryDebugIds[n]="5d1273e0-5a8d-5e64-b005-bfe00f60ba0e")}catch(e){}}()
+//# debugId=5d1273e0-5a8d-5e64-b005-bfe00f60ba0e
+//# sourceMappingURL=icon-BUxG1Z63.js.map

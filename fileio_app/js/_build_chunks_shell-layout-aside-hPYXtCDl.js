@@ -1,0 +1,4 @@
+import{b as n}from"./anonymous-tier-config-QF6AuVTF.js";import{j as e}from"./jsx-runtime-D_zvdyIk.js";import{c as o}from"./index-C4Y2-o1h.js";const l=(i,t)=>n(i.totalFileSize||0,{minimumSignificantDigits:3,maximumSignificantDigits:3,trailingZeroDisplay:"stripIfInteger"},t),r=({tag:i="div",sticky:t,...a})=>{const s=i;return e.jsx(s,{...a,className:o("h-vp-[100_-_var(--lmwr-navigation-sticky-height)]",{"sticky top-[--lmwr-navigation-sticky-height]":t},a.className)})},S=({children:i,className:t,sticky:a})=>e.jsx(r,{tag:"aside",sticky:a,className:t,children:i});export{S,l as g};
+!function(){try{var e="undefined"!=typeof window?window:"undefined"!=typeof global?global:"undefined"!=typeof self?self:{},n=(new Error).stack;n&&(e._sentryDebugIds=e._sentryDebugIds||{},e._sentryDebugIds[n]="b2764ca9-3a4b-5b62-b365-676615762973")}catch(e){}}()
+//# debugId=b2764ca9-3a4b-5b62-b365-676615762973
+//# sourceMappingURL=shell-layout-aside-hPYXtCDl.js.map

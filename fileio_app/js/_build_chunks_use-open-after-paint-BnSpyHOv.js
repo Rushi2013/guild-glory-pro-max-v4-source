@@ -1,0 +1,4 @@
+import{v as o}from"./chunk-6KYCQHYJ-DySpABDv.js";import{u as i}from"./use-callback-ref-C-LPrA5f.js";const a=100,s=u=>{let t=!1,e;const r=()=>{t||(t=!0,clearTimeout(e),u())},n=requestAnimationFrame(()=>{clearTimeout(e),e=setTimeout(r,0)});return e=setTimeout(r,a),()=>{t=!0,cancelAnimationFrame(n),clearTimeout(e)}},f=u=>{const t=o.useRef(void 0);return o.useEffect(()=>()=>{var e;return(e=t.current)==null?void 0:e.call(t)},[]),i(e=>{var r;if((r=t.current)==null||r.call(t),t.current=void 0,!e||typeof requestAnimationFrame>"u"){u(e);return}t.current=s(()=>{t.current=void 0,u(!0)})})};export{f as u};
+!function(){try{var e="undefined"!=typeof window?window:"undefined"!=typeof global?global:"undefined"!=typeof self?self:{},n=(new Error).stack;n&&(e._sentryDebugIds=e._sentryDebugIds||{},e._sentryDebugIds[n]="8344a06d-9e59-5284-a906-230ce51560ff")}catch(e){}}()
+//# debugId=8344a06d-9e59-5284-a906-230ce51560ff
+//# sourceMappingURL=use-open-after-paint-BnSpyHOv.js.map

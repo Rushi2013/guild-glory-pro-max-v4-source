@@ -1,0 +1,4 @@
+const l=["/u","/d","/item","/collection","/pdf-upload","/app-integration","/wallet"],o=n=>`/${n.split(/[?#]/)[0]}`.toLowerCase().replace(/\/+/g,"/").replace(/\/+$/,"")||"/",e=n=>!l.some(t=>n===t||n.startsWith(`${t}/`)),c=n=>{if(!n)return null;try{const t=new URL(n);return t.protocol="https:",t.origin}catch{return null}},i=(n,t)=>{const r=c(n);if(!r)return null;const a=o(t);if(!e(a))return null;try{return new URL(a,r).href}catch{return null}};export{o as a,i as b,c as n};
+!function(){try{var e="undefined"!=typeof window?window:"undefined"!=typeof global?global:"undefined"!=typeof self?self:{},n=(new Error).stack;n&&(e._sentryDebugIds=e._sentryDebugIds||{},e._sentryDebugIds[n]="f8049c60-aaa3-5ac2-a8cf-b5953978cb41")}catch(e){}}()
+//# debugId=f8049c60-aaa3-5ac2-a8cf-b5953978cb41
+//# sourceMappingURL=canonical-DEX-Z8OU.js.map

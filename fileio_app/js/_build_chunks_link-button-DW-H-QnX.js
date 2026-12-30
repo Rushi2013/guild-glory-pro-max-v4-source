@@ -1,0 +1,4 @@
+import{j as i}from"./jsx-runtime-D_zvdyIk.js";import{v as p}from"./chunk-6KYCQHYJ-DySpABDv.js";import{c as u}from"./index-C4Y2-o1h.js";import{l,j as f,g as c,d as b,b as B}from"./render-icon-TjoW_NH7.js";import{B as g}from"./base-button-Bwim2GYL.js";const x=(r,e)=>{const{className:n,size:o="md",theme:s="primary",disabled:t,paddingless:a,rounded:d,...m}=r;return i.jsx(g,{...m,size:o,theme:s,disabled:t,className:u("gap-x-2 focus:bg-transparent",d?"rounded-full":{"rounded-lg":!a,"rounded-sm":a},{[f[s]]:!t,[l[s]]:t},c[o],a?"":b[o],B,n),ref:e})},w=p.forwardRef(x);export{w as L};
+!function(){try{var e="undefined"!=typeof window?window:"undefined"!=typeof global?global:"undefined"!=typeof self?self:{},n=(new Error).stack;n&&(e._sentryDebugIds=e._sentryDebugIds||{},e._sentryDebugIds[n]="a67b6abf-99a0-5071-825f-86f2421b45eb")}catch(e){}}()
+//# debugId=a67b6abf-99a0-5071-825f-86f2421b45eb
+//# sourceMappingURL=link-button-DW-H-QnX.js.map

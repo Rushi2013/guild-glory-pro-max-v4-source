@@ -1,0 +1,4 @@
+import{c as o}from"./gtag-D7lj3LHD.js";const s=[/^expired_share$/,/^recipient_/,/^big_share/,/^upload_limit/],u=e=>!!e&&s.some(t=>t.test(e)),i=e=>(e==null?void 0:e.id)??"limewire",n=(e,t)=>o(`guest_checkout_${e}`,{...t,checkout_reason:t.checkout_reason??"none"}),g=e=>(e==null?void 0:e.name)??"LimeWire",l=e=>{const t=e.userAgent;return/iPhone|iPad|iPod/.test(t)||/Macintosh/.test(t)&&e.maxTouchPoints>1?{applePay:"always",googlePay:"never"}:/Macintosh/.test(t)?{applePay:"always",googlePay:"auto"}:{applePay:"never",googlePay:"always"}};export{i as a,g,u as i,n as t,l as w};
+!function(){try{var e="undefined"!=typeof window?window:"undefined"!=typeof global?global:"undefined"!=typeof self?self:{},n=(new Error).stack;n&&(e._sentryDebugIds=e._sentryDebugIds||{},e._sentryDebugIds[n]="4a21973a-3221-5d4c-9bb3-d2249c25e478")}catch(e){}}()
+//# debugId=4a21973a-3221-5d4c-9bb3-d2249c25e478
+//# sourceMappingURL=guest-checkout-DOIINb2Q.js.map

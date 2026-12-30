@@ -1,0 +1,23 @@
+package H;
+/* loaded from: /home/user/fileio_app/apk_extracted/classes.dex */
+public final class i extends H.C {
+
+    /* renamed from: c  reason: collision with root package name */
+    public static final H.i f1692c = null;
+
+    static {
+            H.i r0 = new H.i
+            r1 = 0
+            r2 = 3
+            r0.<init>(r1, r1, r2)
+            H.i.f1692c = r0
+            return
+    }
+
+    @Override // H.C
+    public final void a(A.C0019p r1, F0.n r2, G.H0 r3, G.C0120t r4) {
+            r0 = this;
+            r3.i()
+            return
+    }
+}

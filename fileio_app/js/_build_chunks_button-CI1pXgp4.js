@@ -1,0 +1,4 @@
+import{j as n}from"./jsx-runtime-D_zvdyIk.js";import{v as d}from"./chunk-6KYCQHYJ-DySpABDv.js";import{c as p}from"./index-C4Y2-o1h.js";import{f as u,e as f,g as i,d as l,b as c}from"./render-icon-TjoW_NH7.js";import{B as b}from"./base-button-Bwim2GYL.js";const B=(e,s)=>{const{className:r,disabled:t,size:o="md",theme:a="primary",...m}=e;return n.jsx(b,{...m,size:o,theme:a,disabled:t,className:p("default:whitespace-nowrap default:rounded-full",{[f[a]]:!t,[u[a]]:t},i[o],l[o],c,r),ref:s})},j=d.forwardRef(B);export{j as B};
+!function(){try{var e="undefined"!=typeof window?window:"undefined"!=typeof global?global:"undefined"!=typeof self?self:{},n=(new Error).stack;n&&(e._sentryDebugIds=e._sentryDebugIds||{},e._sentryDebugIds[n]="e8a9c956-27a3-5e4e-8f8c-33f97baafaa2")}catch(e){}}()
+//# debugId=e8a9c956-27a3-5e4e-8f8c-33f97baafaa2
+//# sourceMappingURL=button-CI1pXgp4.js.map
