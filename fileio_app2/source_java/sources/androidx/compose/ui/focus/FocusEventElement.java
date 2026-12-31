@@ -1,0 +1,130 @@
+package androidx.compose.ui.focus;
+/* compiled from: FocusEventModifier.kt */
+@kotlin.Metadata(d1 = {"\u0000>\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\b\u0082\b\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B\u0019\u0012\u0012\u0010\u0003\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u00060\u0004¢\u0006\u0002\u0010\u0007J\u0015\u0010\n\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u00060\u0004HÆ\u0003J\u001f\u0010\u000b\u001a\u00020\u00002\u0014\b\u0002\u0010\u0003\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u00060\u0004HÆ\u0001J\b\u0010\f\u001a\u00020\u0002H\u0016J\u0013\u0010\r\u001a\u00020\u000e2\b\u0010\u000f\u001a\u0004\u0018\u00010\u0010HÖ\u0003J\t\u0010\u0011\u001a\u00020\u0012HÖ\u0001J\t\u0010\u0013\u001a\u00020\u0014HÖ\u0001J\u0010\u0010\u0015\u001a\u00020\u00062\u0006\u0010\u0016\u001a\u00020\u0002H\u0016J\f\u0010\u0017\u001a\u00020\u0006*\u00020\u0018H\u0016R\u001d\u0010\u0003\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u00060\u0004¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\t¨\u0006\u0019"}, d2 = {"Landroidx/compose/ui/focus/FocusEventElement;", "Landroidx/compose/ui/node/ModifierNodeElement;", "Landroidx/compose/ui/focus/FocusEventNode;", "onFocusEvent", "Lkotlin/Function1;", "Landroidx/compose/ui/focus/FocusState;", "", "(Lkotlin/jvm/functions/Function1;)V", "getOnFocusEvent", "()Lkotlin/jvm/functions/Function1;", "component1", "copy", "create", "equals", "", "other", "", "hashCode", "", "toString", "", "update", "node", "inspectableProperties", "Landroidx/compose/ui/platform/InspectorInfo;", "ui_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
+/* loaded from: /home/user/fileio_app2/apk_extracted/classes.dex */
+final class FocusEventElement extends androidx.compose.ui.node.ModifierNodeElement<androidx.compose.ui.focus.FocusEventNode> {
+    private final kotlin.jvm.functions.Function1<androidx.compose.ui.focus.FocusState, kotlin.Unit> onFocusEvent;
+
+    public FocusEventElement(kotlin.jvm.functions.Function1<? super androidx.compose.ui.focus.FocusState, kotlin.Unit> r1) {
+            r0 = this;
+            r0.<init>()
+            r0.onFocusEvent = r1
+            return
+    }
+
+    public static /* synthetic */ androidx.compose.ui.focus.FocusEventElement copy$default(androidx.compose.ui.focus.FocusEventElement r0, kotlin.jvm.functions.Function1 r1, int r2, java.lang.Object r3) {
+            r2 = r2 & 1
+            if (r2 == 0) goto L6
+            kotlin.jvm.functions.Function1<androidx.compose.ui.focus.FocusState, kotlin.Unit> r1 = r0.onFocusEvent
+        L6:
+            androidx.compose.ui.focus.FocusEventElement r0 = r0.copy(r1)
+            return r0
+    }
+
+    public final kotlin.jvm.functions.Function1<androidx.compose.ui.focus.FocusState, kotlin.Unit> component1() {
+            r1 = this;
+            kotlin.jvm.functions.Function1<androidx.compose.ui.focus.FocusState, kotlin.Unit> r0 = r1.onFocusEvent
+            return r0
+    }
+
+    public final androidx.compose.ui.focus.FocusEventElement copy(kotlin.jvm.functions.Function1<? super androidx.compose.ui.focus.FocusState, kotlin.Unit> r2) {
+            r1 = this;
+            androidx.compose.ui.focus.FocusEventElement r0 = new androidx.compose.ui.focus.FocusEventElement
+            r0.<init>(r2)
+            return r0
+    }
+
+    @Override // androidx.compose.ui.node.ModifierNodeElement
+    public /* bridge */ /* synthetic */ androidx.compose.ui.focus.FocusEventNode create() {
+            r1 = this;
+            androidx.compose.ui.focus.FocusEventNode r0 = r1.create2()
+            androidx.compose.ui.Modifier$Node r0 = (androidx.compose.ui.Modifier.Node) r0
+            return r0
+    }
+
+    @Override // androidx.compose.ui.node.ModifierNodeElement
+    /* renamed from: create  reason: avoid collision after fix types in other method */
+    public androidx.compose.ui.focus.FocusEventNode create2() {
+            r2 = this;
+            androidx.compose.ui.focus.FocusEventNode r0 = new androidx.compose.ui.focus.FocusEventNode
+            kotlin.jvm.functions.Function1<androidx.compose.ui.focus.FocusState, kotlin.Unit> r1 = r2.onFocusEvent
+            r0.<init>(r1)
+            return r0
+    }
+
+    @Override // androidx.compose.ui.node.ModifierNodeElement
+    public boolean equals(java.lang.Object r4) {
+            r3 = this;
+            r0 = 1
+            if (r3 != r4) goto L4
+            return r0
+        L4:
+            boolean r1 = r4 instanceof androidx.compose.ui.focus.FocusEventElement
+            r2 = 0
+            if (r1 != 0) goto La
+            return r2
+        La:
+            androidx.compose.ui.focus.FocusEventElement r4 = (androidx.compose.ui.focus.FocusEventElement) r4
+            kotlin.jvm.functions.Function1<androidx.compose.ui.focus.FocusState, kotlin.Unit> r1 = r3.onFocusEvent
+            kotlin.jvm.functions.Function1<androidx.compose.ui.focus.FocusState, kotlin.Unit> r4 = r4.onFocusEvent
+            boolean r4 = kotlin.jvm.internal.Intrinsics.areEqual(r1, r4)
+            if (r4 != 0) goto L17
+            return r2
+        L17:
+            return r0
+    }
+
+    public final kotlin.jvm.functions.Function1<androidx.compose.ui.focus.FocusState, kotlin.Unit> getOnFocusEvent() {
+            r1 = this;
+            kotlin.jvm.functions.Function1<androidx.compose.ui.focus.FocusState, kotlin.Unit> r0 = r1.onFocusEvent
+            return r0
+    }
+
+    @Override // androidx.compose.ui.node.ModifierNodeElement
+    public int hashCode() {
+            r1 = this;
+            kotlin.jvm.functions.Function1<androidx.compose.ui.focus.FocusState, kotlin.Unit> r0 = r1.onFocusEvent
+            int r0 = r0.hashCode()
+            return r0
+    }
+
+    @Override // androidx.compose.ui.node.ModifierNodeElement
+    public void inspectableProperties(androidx.compose.ui.platform.InspectorInfo r3) {
+            r2 = this;
+            java.lang.String r0 = "onFocusEvent"
+            r3.setName(r0)
+            androidx.compose.ui.platform.ValueElementSequence r3 = r3.getProperties()
+            kotlin.jvm.functions.Function1<androidx.compose.ui.focus.FocusState, kotlin.Unit> r1 = r2.onFocusEvent
+            r3.set(r0, r1)
+            return
+    }
+
+    public java.lang.String toString() {
+            r2 = this;
+            java.lang.StringBuilder r0 = new java.lang.StringBuilder
+            java.lang.String r1 = "FocusEventElement(onFocusEvent="
+            r0.<init>(r1)
+            kotlin.jvm.functions.Function1<androidx.compose.ui.focus.FocusState, kotlin.Unit> r1 = r2.onFocusEvent
+            java.lang.StringBuilder r0 = r0.append(r1)
+            r1 = 41
+            java.lang.StringBuilder r0 = r0.append(r1)
+            java.lang.String r0 = r0.toString()
+            return r0
+    }
+
+    @Override // androidx.compose.ui.node.ModifierNodeElement
+    public /* bridge */ /* synthetic */ void update(androidx.compose.ui.focus.FocusEventNode r1) {
+            r0 = this;
+            androidx.compose.ui.focus.FocusEventNode r1 = (androidx.compose.ui.focus.FocusEventNode) r1
+            r0.update2(r1)
+            return
+    }
+
+    /* renamed from: update  reason: avoid collision after fix types in other method */
+    public void update2(androidx.compose.ui.focus.FocusEventNode r2) {
+            r1 = this;
+            kotlin.jvm.functions.Function1<androidx.compose.ui.focus.FocusState, kotlin.Unit> r0 = r1.onFocusEvent
+            r2.setOnFocusEvent(r0)
+            return
+    }
+}

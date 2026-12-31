@@ -1,0 +1,17 @@
+package androidx.core.view;
+/* loaded from: /home/user/fileio_app2/apk_extracted/classes2.dex */
+public interface MenuProvider {
+    void onCreateMenu(android.view.Menu r1, android.view.MenuInflater r2);
+
+    default void onMenuClosed(android.view.Menu r1) {
+            r0 = this;
+            return
+    }
+
+    boolean onMenuItemSelected(android.view.MenuItem r1);
+
+    default void onPrepareMenu(android.view.Menu r1) {
+            r0 = this;
+            return
+    }
+}

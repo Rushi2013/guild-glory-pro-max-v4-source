@@ -1,0 +1,34 @@
+package androidx.lifecycle.compose;
+/* compiled from: LifecycleEffect.kt */
+@kotlin.Metadata(d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\b\u0007\u0018\u00002\u00020\u0001B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J$\u0010\u0007\u001a\u00020\b2\u0019\b\u0004\u0010\t\u001a\u0013\u0012\u0004\u0012\u00020\u0001\u0012\u0004\u0012\u00020\u000b0\n¢\u0006\u0002\b\fH\u0086\bR\u0014\u0010\u0002\u001a\u00020\u0003X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\r"}, d2 = {"Landroidx/lifecycle/compose/LifecycleStartStopEffectScope;", "Landroidx/lifecycle/LifecycleOwner;", "lifecycle", "Landroidx/lifecycle/Lifecycle;", "(Landroidx/lifecycle/Lifecycle;)V", "getLifecycle", "()Landroidx/lifecycle/Lifecycle;", "onStopOrDispose", "Landroidx/lifecycle/compose/LifecycleStopOrDisposeEffectResult;", "onStopOrDisposeEffect", "Lkotlin/Function1;", "", "Lkotlin/ExtensionFunctionType;", "lifecycle-runtime-compose_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
+/* loaded from: /home/user/fileio_app2/apk_extracted/classes2.dex */
+public final class LifecycleStartStopEffectScope implements androidx.lifecycle.LifecycleOwner {
+    public static final int $stable = 8;
+    private final androidx.lifecycle.Lifecycle lifecycle;
+
+    static {
+            return
+    }
+
+    public LifecycleStartStopEffectScope(androidx.lifecycle.Lifecycle r1) {
+            r0 = this;
+            r0.<init>()
+            r0.lifecycle = r1
+            return
+    }
+
+    @Override // androidx.lifecycle.LifecycleOwner
+    public androidx.lifecycle.Lifecycle getLifecycle() {
+            r1 = this;
+            androidx.lifecycle.Lifecycle r0 = r1.lifecycle
+            return r0
+    }
+
+    public final androidx.lifecycle.compose.LifecycleStopOrDisposeEffectResult onStopOrDispose(kotlin.jvm.functions.Function1<? super androidx.lifecycle.LifecycleOwner, kotlin.Unit> r2) {
+            r1 = this;
+            androidx.lifecycle.compose.LifecycleStartStopEffectScope$onStopOrDispose$1 r0 = new androidx.lifecycle.compose.LifecycleStartStopEffectScope$onStopOrDispose$1
+            r0.<init>(r2, r1)
+            androidx.lifecycle.compose.LifecycleStopOrDisposeEffectResult r0 = (androidx.lifecycle.compose.LifecycleStopOrDisposeEffectResult) r0
+            return r0
+    }
+}

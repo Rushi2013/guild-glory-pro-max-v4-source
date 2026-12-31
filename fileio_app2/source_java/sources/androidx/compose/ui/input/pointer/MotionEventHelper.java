@@ -1,0 +1,29 @@
+package androidx.compose.ui.input.pointer;
+/* compiled from: MotionEventAdapter.android.kt */
+@kotlin.Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\bÃ\u0002\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J%\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\bH\u0007ø\u0001\u0000ø\u0001\u0001¢\u0006\u0004\b\t\u0010\n\u0082\u0002\u000b\n\u0002\b!\n\u0005\b¡\u001e0\u0001¨\u0006\u000b"}, d2 = {"Landroidx/compose/ui/input/pointer/MotionEventHelper;", "", "()V", "toRawOffset", "Landroidx/compose/ui/geometry/Offset;", "motionEvent", "Landroid/view/MotionEvent;", "index", "", "toRawOffset-dBAh8RU", "(Landroid/view/MotionEvent;I)J", "ui_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
+/* loaded from: /home/user/fileio_app2/apk_extracted/classes.dex */
+final class MotionEventHelper {
+    public static final androidx.compose.ui.input.pointer.MotionEventHelper INSTANCE = null;
+
+    static {
+            androidx.compose.ui.input.pointer.MotionEventHelper r0 = new androidx.compose.ui.input.pointer.MotionEventHelper
+            r0.<init>()
+            androidx.compose.ui.input.pointer.MotionEventHelper.INSTANCE = r0
+            return
+    }
+
+    private MotionEventHelper() {
+            r0 = this;
+            r0.<init>()
+            return
+    }
+
+    /* renamed from: toRawOffset-dBAh8RU  reason: not valid java name */
+    public final long m4977toRawOffsetdBAh8RU(android.view.MotionEvent r2, int r3) {
+            r1 = this;
+            float r0 = r2.getRawX(r3)
+            float r2 = r2.getRawY(r3)
+            long r2 = androidx.compose.ui.geometry.OffsetKt.Offset(r0, r2)
+            return r2
+    }
+}

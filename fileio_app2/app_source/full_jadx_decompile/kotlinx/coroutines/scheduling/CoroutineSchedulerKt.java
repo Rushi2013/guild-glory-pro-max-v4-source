@@ -1,0 +1,25 @@
+package kotlinx.coroutines.scheduling;
+/* compiled from: CoroutineScheduler.kt */
+@kotlin.Metadata(d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u001a\u0010\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\u0001\u001a\u0010\u0010\u0004\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\u0001¨\u0006\u0005"}, d2 = {"isSchedulerWorker", "", "thread", "Ljava/lang/Thread;", "mayNotBlock", "kotlinx-coroutines-core"}, k = 2, mv = {1, 8, 0}, xi = 48)
+/* loaded from: /home/user/fileio_app2/apk_extracted/classes2.dex */
+public final class CoroutineSchedulerKt {
+    public static final boolean isSchedulerWorker(java.lang.Thread r0) {
+            boolean r0 = r0 instanceof kotlinx.coroutines.scheduling.CoroutineScheduler.Worker
+            return r0
+    }
+
+    public static final boolean mayNotBlock(java.lang.Thread r1) {
+            boolean r0 = r1 instanceof kotlinx.coroutines.scheduling.CoroutineScheduler.Worker
+            if (r0 == 0) goto Le
+            kotlinx.coroutines.scheduling.CoroutineScheduler$Worker r1 = (kotlinx.coroutines.scheduling.CoroutineScheduler.Worker) r1
+            kotlinx.coroutines.scheduling.CoroutineScheduler$WorkerState r1 = r1.state
+            kotlinx.coroutines.scheduling.CoroutineScheduler$WorkerState r0 = kotlinx.coroutines.scheduling.CoroutineScheduler.WorkerState.CPU_ACQUIRED
+            if (r1 != r0) goto Le
+            r1 = 1
+            goto Lf
+        Le:
+            r1 = 0
+        Lf:
+            return r1
+    }
+}

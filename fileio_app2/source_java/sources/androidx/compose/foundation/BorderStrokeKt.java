@@ -1,0 +1,16 @@
+package androidx.compose.foundation;
+/* compiled from: BorderStroke.kt */
+@kotlin.Metadata(d1 = {"\u0000\u0016\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\u001a\"\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u0005H\u0007ø\u0001\u0000¢\u0006\u0004\b\u0006\u0010\u0007\u0082\u0002\u0007\n\u0005\b¡\u001e0\u0001¨\u0006\b"}, d2 = {"BorderStroke", "Landroidx/compose/foundation/BorderStroke;", "width", "Landroidx/compose/ui/unit/Dp;", "color", "Landroidx/compose/ui/graphics/Color;", "BorderStroke-cXLIe8U", "(FJ)Landroidx/compose/foundation/BorderStroke;", "foundation_release"}, k = 2, mv = {1, 8, 0}, xi = 48)
+/* loaded from: /home/user/fileio_app2/apk_extracted/classes.dex */
+public final class BorderStrokeKt {
+    /* renamed from: BorderStroke-cXLIe8U  reason: not valid java name */
+    public static final androidx.compose.foundation.BorderStroke m263BorderStrokecXLIe8U(float r3, long r4) {
+            androidx.compose.foundation.BorderStroke r0 = new androidx.compose.foundation.BorderStroke
+            androidx.compose.ui.graphics.SolidColor r1 = new androidx.compose.ui.graphics.SolidColor
+            r2 = 0
+            r1.<init>(r4, r2)
+            androidx.compose.ui.graphics.Brush r1 = (androidx.compose.ui.graphics.Brush) r1
+            r0.<init>(r3, r1, r2)
+            return r0
+    }
+}

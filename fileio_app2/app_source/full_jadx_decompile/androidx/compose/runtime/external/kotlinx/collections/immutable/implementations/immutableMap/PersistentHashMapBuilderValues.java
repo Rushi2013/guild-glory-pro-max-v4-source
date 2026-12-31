@@ -1,0 +1,61 @@
+package androidx.compose.runtime.external.kotlinx.collections.immutable.implementations.immutableMap;
+/* compiled from: PersistentHashMapBuilderContentViews.kt */
+@kotlin.Metadata(d1 = {"\u00008\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u001f\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0010)\n\u0000\b\u0000\u0018\u0000*\u0004\b\u0000\u0010\u0001*\u0004\b\u0001\u0010\u00022\b\u0012\u0004\u0012\u0002H\u00020\u00032\b\u0012\u0004\u0012\u0002H\u00020\u0004B\u0019\u0012\u0012\u0010\u0005\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\u0006¢\u0006\u0002\u0010\u0007J\u0015\u0010\f\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00028\u0001H\u0016¢\u0006\u0002\u0010\u000fJ\b\u0010\u0010\u001a\u00020\u0011H\u0016J\u0016\u0010\u0012\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00028\u0001H\u0096\u0002¢\u0006\u0002\u0010\u000fJ\u000f\u0010\u0013\u001a\b\u0012\u0004\u0012\u00028\u00010\u0014H\u0096\u0002R\u001a\u0010\u0005\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\u0006X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\b\u001a\u00020\t8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\n\u0010\u000b¨\u0006\u0015"}, d2 = {"Landroidx/compose/runtime/external/kotlinx/collections/immutable/implementations/immutableMap/PersistentHashMapBuilderValues;", "K", "V", "", "Lkotlin/collections/AbstractMutableCollection;", "builder", "Landroidx/compose/runtime/external/kotlinx/collections/immutable/implementations/immutableMap/PersistentHashMapBuilder;", "(Landroidx/compose/runtime/external/kotlinx/collections/immutable/implementations/immutableMap/PersistentHashMapBuilder;)V", "size", "", "getSize", "()I", "add", "", "element", "(Ljava/lang/Object;)Z", "clear", "", "contains", "iterator", "", "runtime_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
+/* loaded from: /home/user/fileio_app2/apk_extracted/classes.dex */
+public final class PersistentHashMapBuilderValues<K, V> extends kotlin.collections.AbstractMutableCollection<V> implements java.util.Collection<V>, kotlin.jvm.internal.markers.KMutableCollection {
+    public static final int $stable = 8;
+    private final androidx.compose.runtime.external.kotlinx.collections.immutable.implementations.immutableMap.PersistentHashMapBuilder<K, V> builder;
+
+    static {
+            return
+    }
+
+    public PersistentHashMapBuilderValues(androidx.compose.runtime.external.kotlinx.collections.immutable.implementations.immutableMap.PersistentHashMapBuilder<K, V> r1) {
+            r0 = this;
+            r0.<init>()
+            r0.builder = r1
+            return
+    }
+
+    @Override // kotlin.collections.AbstractMutableCollection, java.util.AbstractCollection, java.util.Collection
+    public boolean add(V r1) {
+            r0 = this;
+            java.lang.UnsupportedOperationException r1 = new java.lang.UnsupportedOperationException
+            r1.<init>()
+            throw r1
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public void clear() {
+            r1 = this;
+            androidx.compose.runtime.external.kotlinx.collections.immutable.implementations.immutableMap.PersistentHashMapBuilder<K, V> r0 = r1.builder
+            r0.clear()
+            return
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public boolean contains(java.lang.Object r2) {
+            r1 = this;
+            androidx.compose.runtime.external.kotlinx.collections.immutable.implementations.immutableMap.PersistentHashMapBuilder<K, V> r0 = r1.builder
+            boolean r2 = r0.containsValue(r2)
+            return r2
+    }
+
+    @Override // kotlin.collections.AbstractMutableCollection
+    public int getSize() {
+            r1 = this;
+            androidx.compose.runtime.external.kotlinx.collections.immutable.implementations.immutableMap.PersistentHashMapBuilder<K, V> r0 = r1.builder
+            int r0 = r0.size()
+            return r0
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable
+    public java.util.Iterator<V> iterator() {
+            r2 = this;
+            androidx.compose.runtime.external.kotlinx.collections.immutable.implementations.immutableMap.PersistentHashMapBuilderValuesIterator r0 = new androidx.compose.runtime.external.kotlinx.collections.immutable.implementations.immutableMap.PersistentHashMapBuilderValuesIterator
+            androidx.compose.runtime.external.kotlinx.collections.immutable.implementations.immutableMap.PersistentHashMapBuilder<K, V> r1 = r2.builder
+            r0.<init>(r1)
+            java.util.Iterator r0 = (java.util.Iterator) r0
+            return r0
+    }
+}

@@ -1,0 +1,950 @@
+package androidx.collection;
+/* compiled from: LongLongMap.kt */
+@kotlin.Metadata(d1 = {"\u0000J\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u0006\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0016\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\b\u0018\u00002\u00020\u0001B\u000f\u0012\b\b\u0002\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\b\u0010\u0006\u001a\u00020\u0007H\u0002J\u0006\u0010\b\u001a\u00020\u0007J\b\u0010\t\u001a\u00020\u0007H\u0002J\u0010\u0010\n\u001a\u00020\u00032\u0006\u0010\u000b\u001a\u00020\u0003H\u0002J\u0010\u0010\f\u001a\u00020\u00032\u0006\u0010\r\u001a\u00020\u000eH\u0002J\"\u0010\u000f\u001a\u00020\u000e2\u0006\u0010\r\u001a\u00020\u000e2\f\u0010\u0010\u001a\b\u0012\u0004\u0012\u00020\u000e0\u0011H\u0086\bø\u0001\u0000J\b\u0010\u0012\u001a\u00020\u0007H\u0002J\u0010\u0010\u0013\u001a\u00020\u00072\u0006\u0010\u0014\u001a\u00020\u0003H\u0002J\u0010\u0010\u0015\u001a\u00020\u00072\u0006\u0010\u0002\u001a\u00020\u0003H\u0002J\u0011\u0010\u0016\u001a\u00020\u00072\u0006\u0010\u0017\u001a\u00020\u0018H\u0086\nJ\u0011\u0010\u0016\u001a\u00020\u00072\u0006\u0010\u0017\u001a\u00020\u0019H\u0086\nJ\u0011\u0010\u0016\u001a\u00020\u00072\u0006\u0010\r\u001a\u00020\u000eH\u0086\nJ\u0011\u0010\u0016\u001a\u00020\u00072\u0006\u0010\u0017\u001a\u00020\u001aH\u0086\nJ\u0011\u0010\u001b\u001a\u00020\u00072\u0006\u0010\u001c\u001a\u00020\u0001H\u0086\nJ\u0016\u0010\u001d\u001a\u00020\u00072\u0006\u0010\r\u001a\u00020\u000e2\u0006\u0010\u001e\u001a\u00020\u000eJ\u001e\u0010\u001d\u001a\u00020\u000e2\u0006\u0010\r\u001a\u00020\u000e2\u0006\u0010\u001e\u001a\u00020\u000e2\u0006\u0010\u001f\u001a\u00020\u000eJ\u000e\u0010 \u001a\u00020\u00072\u0006\u0010\u001c\u001a\u00020\u0001J\u000e\u0010!\u001a\u00020\u00072\u0006\u0010\r\u001a\u00020\u000eJ\u0016\u0010!\u001a\u00020\"2\u0006\u0010\r\u001a\u00020\u000e2\u0006\u0010\u001e\u001a\u00020\u000eJ&\u0010#\u001a\u00020\u00072\u0018\u0010$\u001a\u0014\u0012\u0004\u0012\u00020\u000e\u0012\u0004\u0012\u00020\u000e\u0012\u0004\u0012\u00020\"0%H\u0086\bø\u0001\u0000J\u0010\u0010&\u001a\u00020\u00072\u0006\u0010'\u001a\u00020\u0003H\u0001J\u0010\u0010(\u001a\u00020\u00072\u0006\u0010)\u001a\u00020\u0003H\u0002J\u0019\u0010*\u001a\u00020\u00072\u0006\u0010\r\u001a\u00020\u000e2\u0006\u0010\u001e\u001a\u00020\u000eH\u0086\u0002J\u0006\u0010+\u001a\u00020\u0003J\u0019\u0010,\u001a\u00020\u00072\u0006\u0010'\u001a\u00020\u00032\u0006\u0010\u001e\u001a\u00020\u000eH\u0082\bR\u000e\u0010\u0005\u001a\u00020\u0003X\u0082\u000e¢\u0006\u0002\n\u0000\u0082\u0002\u0007\n\u0005\b\u009920\u0001¨\u0006-"}, d2 = {"Landroidx/collection/MutableLongLongMap;", "Landroidx/collection/LongLongMap;", "initialCapacity", "", "(I)V", "growthLimit", "adjustStorage", "", "clear", "dropDeletes", "findFirstAvailableSlot", "hash1", "findInsertIndex", "key", "", "getOrPut", "defaultValue", "Lkotlin/Function0;", "initializeGrowth", "initializeMetadata", "capacity", "initializeStorage", "minusAssign", "keys", "Landroidx/collection/LongList;", "Landroidx/collection/LongSet;", "", "plusAssign", "from", "put", "value", "default", "putAll", "remove", "", "removeIf", "predicate", "Lkotlin/Function2;", "removeValueAt", "index", "resizeStorage", "newCapacity", "set", "trim", "writeMetadata", "collection"}, k = 1, mv = {1, 8, 0}, xi = 48)
+/* loaded from: /home/user/fileio_app2/apk_extracted/classes.dex */
+public final class MutableLongLongMap extends androidx.collection.LongLongMap {
+    private int growthLimit;
+
+    public MutableLongLongMap() {
+            r3 = this;
+            r0 = 1
+            r1 = 0
+            r2 = 0
+            r3.<init>(r2, r0, r1)
+            return
+    }
+
+    public MutableLongLongMap(int r2) {
+            r1 = this;
+            r0 = 0
+            r1.<init>(r0)
+            if (r2 < 0) goto L8
+            r0 = 1
+            goto L9
+        L8:
+            r0 = 0
+        L9:
+            if (r0 != 0) goto L10
+            java.lang.String r0 = "Capacity must be a positive value."
+            androidx.collection.internal.RuntimeHelpersKt.throwIllegalArgumentException(r0)
+        L10:
+            int r2 = androidx.collection.ScatterMapKt.unloadedCapacity(r2)
+            r1.initializeStorage(r2)
+            return
+    }
+
+    public /* synthetic */ MutableLongLongMap(int r1, int r2, kotlin.jvm.internal.DefaultConstructorMarker r3) {
+            r0 = this;
+            r2 = r2 & 1
+            if (r2 == 0) goto L5
+            r1 = 6
+        L5:
+            r0.<init>(r1)
+            return
+    }
+
+    private final void adjustStorage() {
+            r6 = this;
+            int r0 = r6._capacity
+            r1 = 8
+            if (r0 <= r1) goto L2c
+            int r0 = r6._size
+            long r0 = (long) r0
+            long r0 = kotlin.ULong.m6797constructorimpl(r0)
+            r2 = 32
+            long r0 = r0 * r2
+            long r0 = kotlin.ULong.m6797constructorimpl(r0)
+            int r2 = r6._capacity
+            long r2 = (long) r2
+            long r2 = kotlin.ULong.m6797constructorimpl(r2)
+            r4 = 25
+            long r2 = r2 * r4
+            long r2 = kotlin.ULong.m6797constructorimpl(r2)
+            int r0 = kotlin.UByte$$ExternalSyntheticBackport0.m(r0, r2)
+            if (r0 > 0) goto L2c
+            r6.dropDeletes()
+            goto L35
+        L2c:
+            int r0 = r6._capacity
+            int r0 = androidx.collection.ScatterMapKt.nextCapacity(r0)
+            r6.resizeStorage(r0)
+        L35:
+            return
+    }
+
+    private final void dropDeletes() {
+            r29 = this;
+            r0 = r29
+            long[] r1 = r0.metadata
+            int r2 = r0._capacity
+            long[] r3 = r0.keys
+            long[] r4 = r0.values
+            androidx.collection.ScatterMapKt.convertMetadataForCleanup(r1, r2)
+            r6 = 0
+            r7 = r6
+            r8 = -1
+        L10:
+            if (r7 == r2) goto L106
+            int r9 = r7 >> 3
+            r10 = r1[r9]
+            r12 = r7 & 7
+            int r12 = r12 << 3
+            long r10 = r10 >> r12
+            r13 = 255(0xff, double:1.26E-321)
+            long r10 = r10 & r13
+            r15 = 128(0x80, double:6.3E-322)
+            int r17 = (r10 > r15 ? 1 : (r10 == r15 ? 0 : -1))
+            if (r17 != 0) goto L2c
+            int r8 = r7 + 1
+            r28 = r8
+            r8 = r7
+            r7 = r28
+            goto L10
+        L2c:
+            r17 = 254(0xfe, double:1.255E-321)
+            int r10 = (r10 > r17 ? 1 : (r10 == r17 ? 0 : -1))
+            if (r10 == 0) goto L35
+        L32:
+            int r7 = r7 + 1
+            goto L10
+        L35:
+            r10 = r3[r7]
+            int r10 = java.lang.Long.hashCode(r10)
+            r11 = -862048943(0xffffffffcc9e2d51, float:-8.293031E7)
+            int r10 = r10 * r11
+            int r11 = r10 << 16
+            r10 = r10 ^ r11
+            int r11 = r10 >>> 7
+            int r17 = r0.findFirstAvailableSlot(r11)
+            r11 = r11 & r2
+            int r18 = r17 - r11
+            r18 = r18 & r2
+            int r5 = r18 / 8
+            int r11 = r7 - r11
+            r11 = r11 & r2
+            int r11 = r11 / 8
+            r19 = 72057594037927935(0xffffffffffffff, double:7.291122019556397E-304)
+            r21 = -9223372036854775808
+            if (r5 != r11) goto L76
+            r5 = r10 & 127(0x7f, float:1.78E-43)
+            long r10 = (long) r5
+            r15 = r1[r9]
+            long r13 = r13 << r12
+            long r13 = ~r13
+            long r13 = r13 & r15
+            long r10 = r10 << r12
+            long r10 = r10 | r13
+            r1[r9] = r10
+            int r5 = kotlin.collections.ArraysKt.getLastIndex(r1)
+            r9 = r1[r6]
+            long r9 = r9 & r19
+            long r9 = r9 | r21
+            r1[r5] = r9
+            goto L32
+        L76:
+            int r5 = r17 >> 3
+            r23 = r1[r5]
+            r11 = r17 & 7
+            int r11 = r11 << 3
+            long r25 = r23 >> r11
+            long r25 = r25 & r13
+            int r18 = (r25 > r15 ? 1 : (r25 == r15 ? 0 : -1))
+            if (r18 != 0) goto Lb8
+            r8 = r10 & 127(0x7f, float:1.78E-43)
+            r25 = r7
+            long r6 = (long) r8
+            r26 = r2
+            r27 = r3
+            long r2 = r13 << r11
+            long r2 = ~r2
+            long r2 = r23 & r2
+            long r6 = r6 << r11
+            long r2 = r2 | r6
+            r1[r5] = r2
+            r2 = r1[r9]
+            long r5 = r13 << r12
+            long r5 = ~r5
+            long r2 = r2 & r5
+            long r5 = r15 << r12
+            long r2 = r2 | r5
+            r1[r9] = r2
+            r2 = r27[r25]
+            r27[r17] = r2
+            r2 = 0
+            r27[r25] = r2
+            r5 = r4[r25]
+            r4[r17] = r5
+            r4[r25] = r2
+            r7 = r25
+            r8 = r7
+            r3 = r26
+            r2 = -1
+            goto Lf2
+        Lb8:
+            r26 = r2
+            r27 = r3
+            r25 = r7
+            r2 = r10 & 127(0x7f, float:1.78E-43)
+            long r2 = (long) r2
+            long r6 = r13 << r11
+            long r6 = ~r6
+            long r6 = r23 & r6
+            long r2 = r2 << r11
+            long r2 = r2 | r6
+            r1[r5] = r2
+            r2 = -1
+            if (r8 != r2) goto Ld6
+            int r7 = r25 + 1
+            r3 = r26
+            int r8 = androidx.collection.ScatterMapKt.findEmptySlot(r1, r7, r3)
+            goto Ld8
+        Ld6:
+            r3 = r26
+        Ld8:
+            r5 = r27[r17]
+            r27[r8] = r5
+            r5 = r27[r25]
+            r27[r17] = r5
+            r5 = r27[r8]
+            r27[r25] = r5
+            r5 = r4[r17]
+            r4[r8] = r5
+            r5 = r4[r25]
+            r4[r17] = r5
+            r5 = r4[r8]
+            r4[r25] = r5
+            int r7 = r25 + (-1)
+        Lf2:
+            int r5 = kotlin.collections.ArraysKt.getLastIndex(r1)
+            r6 = 0
+            r9 = r1[r6]
+            long r9 = r9 & r19
+            long r9 = r9 | r21
+            r1[r5] = r9
+            int r7 = r7 + 1
+            r2 = r3
+            r3 = r27
+            goto L10
+        L106:
+            r29.initializeGrowth()
+            return
+    }
+
+    private final int findFirstAvailableSlot(int r10) {
+            r9 = this;
+            int r0 = r9._capacity
+            r10 = r10 & r0
+            r1 = 0
+        L4:
+            long[] r2 = r9.metadata
+            int r3 = r10 >> 3
+            r4 = r10 & 7
+            int r4 = r4 << 3
+            r5 = r2[r3]
+            long r5 = r5 >>> r4
+            int r3 = r3 + 1
+            r7 = r2[r3]
+            int r2 = 64 - r4
+            long r2 = r7 << r2
+            long r7 = (long) r4
+            long r7 = -r7
+            r4 = 63
+            long r7 = r7 >> r4
+            long r2 = r2 & r7
+            long r2 = r2 | r5
+            long r4 = ~r2
+            r6 = 7
+            long r4 = r4 << r6
+            long r2 = r2 & r4
+            r4 = -9187201950435737472(0x8080808080808080, double:-2.937446524422997E-306)
+            long r2 = r2 & r4
+            r4 = 0
+            int r4 = (r2 > r4 ? 1 : (r2 == r4 ? 0 : -1))
+            if (r4 == 0) goto L37
+            int r1 = java.lang.Long.numberOfTrailingZeros(r2)
+            int r1 = r1 >> 3
+            int r10 = r10 + r1
+            r10 = r10 & r0
+            return r10
+        L37:
+            int r1 = r1 + 8
+            int r10 = r10 + r1
+            r10 = r10 & r0
+            goto L4
+    }
+
+    private final int findInsertIndex(long r22) {
+            r21 = this;
+            r0 = r21
+            int r1 = java.lang.Long.hashCode(r22)
+            r2 = -862048943(0xffffffffcc9e2d51, float:-8.293031E7)
+            int r1 = r1 * r2
+            int r2 = r1 << 16
+            r1 = r1 ^ r2
+            int r2 = r1 >>> 7
+            r1 = r1 & 127(0x7f, float:1.78E-43)
+            int r3 = r0._capacity
+            r4 = r2 & r3
+            r6 = 0
+        L16:
+            long[] r7 = r0.metadata
+            int r8 = r4 >> 3
+            r9 = r4 & 7
+            int r9 = r9 << 3
+            r10 = r7[r8]
+            long r10 = r10 >>> r9
+            r12 = 1
+            int r8 = r8 + r12
+            r13 = r7[r8]
+            int r7 = 64 - r9
+            long r7 = r13 << r7
+            long r13 = (long) r9
+            long r13 = -r13
+            r9 = 63
+            long r13 = r13 >> r9
+            long r7 = r7 & r13
+            long r7 = r7 | r10
+            long r9 = (long) r1
+            r13 = 72340172838076673(0x101010101010101, double:7.748604185489348E-304)
+            long r15 = r9 * r13
+            r17 = r6
+            long r5 = r7 ^ r15
+            long r13 = r5 - r13
+            long r5 = ~r5
+            long r5 = r5 & r13
+            r13 = -9187201950435737472(0x8080808080808080, double:-2.937446524422997E-306)
+            long r5 = r5 & r13
+        L46:
+            r15 = 0
+            int r18 = (r5 > r15 ? 1 : (r5 == r15 ? 0 : -1))
+            if (r18 == 0) goto L63
+            int r15 = java.lang.Long.numberOfTrailingZeros(r5)
+            int r15 = r15 >> 3
+            int r15 = r15 + r4
+            r15 = r15 & r3
+            long[] r11 = r0.keys
+            r19 = r11[r15]
+            int r11 = (r19 > r22 ? 1 : (r19 == r22 ? 0 : -1))
+            if (r11 != 0) goto L5d
+            return r15
+        L5d:
+            r15 = 1
+            long r15 = r5 - r15
+            long r5 = r5 & r15
+            goto L46
+        L63:
+            long r5 = ~r7
+            r11 = 6
+            long r5 = r5 << r11
+            long r5 = r5 & r7
+            long r5 = r5 & r13
+            int r5 = (r5 > r15 ? 1 : (r5 == r15 ? 0 : -1))
+            if (r5 == 0) goto Lcd
+            int r1 = r0.findFirstAvailableSlot(r2)
+            int r3 = r0.growthLimit
+            r4 = 255(0xff, double:1.26E-321)
+            if (r3 != 0) goto L90
+            long[] r3 = r0.metadata
+            int r6 = r1 >> 3
+            r6 = r3[r6]
+            r3 = r1 & 7
+            int r3 = r3 << 3
+            long r6 = r6 >> r3
+            long r6 = r6 & r4
+            r13 = 254(0xfe, double:1.255E-321)
+            int r3 = (r6 > r13 ? 1 : (r6 == r13 ? 0 : -1))
+            if (r3 != 0) goto L89
+            goto L90
+        L89:
+            r21.adjustStorage()
+            int r1 = r0.findFirstAvailableSlot(r2)
+        L90:
+            int r2 = r0._size
+            int r2 = r2 + r12
+            r0._size = r2
+            int r2 = r0.growthLimit
+            long[] r3 = r0.metadata
+            int r6 = r1 >> 3
+            r7 = r3[r6]
+            r3 = r1 & 7
+            int r3 = r3 << 3
+            long r7 = r7 >> r3
+            long r7 = r7 & r4
+            r13 = 128(0x80, double:6.3E-322)
+            int r7 = (r7 > r13 ? 1 : (r7 == r13 ? 0 : -1))
+            if (r7 != 0) goto Lac
+            r18 = r12
+            goto Lae
+        Lac:
+            r18 = 0
+        Lae:
+            int r2 = r2 - r18
+            r0.growthLimit = r2
+            long[] r2 = r0.metadata
+            int r7 = r0._capacity
+            r11 = r2[r6]
+            long r4 = r4 << r3
+            long r4 = ~r4
+            long r4 = r4 & r11
+            long r8 = r9 << r3
+            long r3 = r4 | r8
+            r2[r6] = r3
+            int r5 = r1 + (-7)
+            r5 = r5 & r7
+            r6 = r7 & 7
+            int r5 = r5 + r6
+            int r5 = r5 >> 3
+            r2[r5] = r3
+            int r1 = ~r1
+            return r1
+        Lcd:
+            int r6 = r17 + 8
+            int r4 = r4 + r6
+            r4 = r4 & r3
+            goto L16
+    }
+
+    private final void initializeGrowth() {
+            r2 = this;
+            int r0 = r2.getCapacity()
+            int r0 = androidx.collection.ScatterMapKt.loadedCapacity(r0)
+            int r1 = r2._size
+            int r0 = r0 - r1
+            r2.growthLimit = r0
+            return
+    }
+
+    private final void initializeMetadata(int r9) {
+            r8 = this;
+            if (r9 != 0) goto L5
+            long[] r0 = androidx.collection.ScatterMapKt.EmptyGroup
+            goto L1a
+        L5:
+            int r0 = r9 + 15
+            r0 = r0 & (-8)
+            int r0 = r0 >> 3
+            long[] r0 = new long[r0]
+            r6 = 6
+            r7 = 0
+            r2 = -9187201950435737472(0x8080808080808080, double:-2.937446524422997E-306)
+            r4 = 0
+            r5 = 0
+            r1 = r0
+            kotlin.collections.ArraysKt.fill$default(r1, r2, r4, r5, r6, r7)
+        L1a:
+            r8.metadata = r0
+            long[] r0 = r8.metadata
+            int r1 = r9 >> 3
+            r9 = r9 & 7
+            int r9 = r9 << 3
+            r2 = r0[r1]
+            r4 = 255(0xff, double:1.26E-321)
+            long r4 = r4 << r9
+            long r6 = ~r4
+            long r2 = r2 & r6
+            long r2 = r2 | r4
+            r0[r1] = r2
+            r8.initializeGrowth()
+            return
+    }
+
+    private final void initializeStorage(int r2) {
+            r1 = this;
+            if (r2 <= 0) goto Lc
+            r0 = 7
+            int r2 = androidx.collection.ScatterMapKt.normalizeCapacity(r2)
+            int r2 = java.lang.Math.max(r0, r2)
+            goto Ld
+        Lc:
+            r2 = 0
+        Ld:
+            r1._capacity = r2
+            r1.initializeMetadata(r2)
+            long[] r0 = new long[r2]
+            r1.keys = r0
+            long[] r2 = new long[r2]
+            r1.values = r2
+            return
+    }
+
+    private final void resizeStorage(int r23) {
+            r22 = this;
+            r0 = r22
+            long[] r1 = r0.metadata
+            long[] r2 = r0.keys
+            long[] r3 = r0.values
+            int r4 = r0._capacity
+            r22.initializeStorage(r23)
+            long[] r5 = r0.metadata
+            long[] r6 = r0.keys
+            long[] r7 = r0.values
+            int r8 = r0._capacity
+            r9 = 0
+        L16:
+            if (r9 >= r4) goto L70
+            int r10 = r9 >> 3
+            r10 = r1[r10]
+            r12 = r9 & 7
+            int r12 = r12 << 3
+            long r10 = r10 >> r12
+            r12 = 255(0xff, double:1.26E-321)
+            long r10 = r10 & r12
+            r14 = 128(0x80, double:6.3E-322)
+            int r10 = (r10 > r14 ? 1 : (r10 == r14 ? 0 : -1))
+            if (r10 >= 0) goto L67
+            r10 = r2[r9]
+            int r14 = java.lang.Long.hashCode(r10)
+            r15 = -862048943(0xffffffffcc9e2d51, float:-8.293031E7)
+            int r14 = r14 * r15
+            int r15 = r14 << 16
+            r14 = r14 ^ r15
+            int r15 = r14 >>> 7
+            int r15 = r0.findFirstAvailableSlot(r15)
+            r14 = r14 & 127(0x7f, float:1.78E-43)
+            long r12 = (long) r14
+            int r14 = r15 >> 3
+            r18 = r15 & 7
+            int r18 = r18 << 3
+            r19 = r5[r14]
+            r21 = r1
+            r16 = 255(0xff, double:1.26E-321)
+            long r0 = r16 << r18
+            long r0 = ~r0
+            long r0 = r19 & r0
+            long r12 = r12 << r18
+            long r0 = r0 | r12
+            r5[r14] = r0
+            int r12 = r15 + (-7)
+            r12 = r12 & r8
+            r13 = r8 & 7
+            int r12 = r12 + r13
+            int r12 = r12 >> 3
+            r5[r12] = r0
+            r6[r15] = r10
+            r0 = r3[r9]
+            r7[r15] = r0
+            goto L69
+        L67:
+            r21 = r1
+        L69:
+            int r9 = r9 + 1
+            r0 = r22
+            r1 = r21
+            goto L16
+        L70:
+            return
+    }
+
+    private final void writeMetadata(int r10, long r11) {
+            r9 = this;
+            long[] r0 = r9.metadata
+            int r1 = r10 >> 3
+            r2 = r10 & 7
+            int r2 = r2 << 3
+            r3 = r0[r1]
+            r5 = 255(0xff, double:1.26E-321)
+            long r7 = r5 << r2
+            long r7 = ~r7
+            long r3 = r3 & r7
+            long r7 = r11 << r2
+            long r2 = r3 | r7
+            r0[r1] = r2
+            int r1 = r9._capacity
+            int r10 = r10 + (-7)
+            r10 = r10 & r1
+            r1 = r1 & 7
+            int r10 = r10 + r1
+            int r1 = r10 >> 3
+            r10 = r10 & 7
+            int r10 = r10 << 3
+            r2 = r0[r1]
+            long r4 = r5 << r10
+            long r4 = ~r4
+            long r2 = r2 & r4
+            long r10 = r11 << r10
+            long r10 = r10 | r2
+            r0[r1] = r10
+            return
+    }
+
+    public final void clear() {
+            r9 = this;
+            r0 = 0
+            r9._size = r0
+            long[] r0 = r9.metadata
+            long[] r1 = androidx.collection.ScatterMapKt.EmptyGroup
+            if (r0 == r1) goto L2b
+            long[] r2 = r9.metadata
+            r7 = 6
+            r8 = 0
+            r3 = -9187201950435737472(0x8080808080808080, double:-2.937446524422997E-306)
+            r5 = 0
+            r6 = 0
+            kotlin.collections.ArraysKt.fill$default(r2, r3, r5, r6, r7, r8)
+            long[] r0 = r9.metadata
+            int r1 = r9._capacity
+            int r2 = r1 >> 3
+            r1 = r1 & 7
+            int r1 = r1 << 3
+            r3 = r0[r2]
+            r5 = 255(0xff, double:1.26E-321)
+            long r5 = r5 << r1
+            long r7 = ~r5
+            long r3 = r3 & r7
+            long r3 = r3 | r5
+            r0[r2] = r3
+        L2b:
+            r9.initializeGrowth()
+            return
+    }
+
+    public final long getOrPut(long r3, kotlin.jvm.functions.Function0<java.lang.Long> r5) {
+            r2 = this;
+            java.lang.String r0 = "defaultValue"
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r5, r0)
+            int r0 = r2.findKeyIndex(r3)
+            if (r0 >= 0) goto L19
+            java.lang.Object r5 = r5.invoke()
+            java.lang.Number r5 = (java.lang.Number) r5
+            long r0 = r5.longValue()
+            r2.put(r3, r0)
+            goto L1d
+        L19:
+            long[] r3 = r2.values
+            r0 = r3[r0]
+        L1d:
+            return r0
+    }
+
+    public final void minusAssign(long r1) {
+            r0 = this;
+            r0.remove(r1)
+            return
+    }
+
+    public final void minusAssign(androidx.collection.LongList r5) {
+            r4 = this;
+            java.lang.String r0 = "keys"
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r5, r0)
+            long[] r0 = r5.content
+            int r5 = r5._size
+            r1 = 0
+        La:
+            if (r1 >= r5) goto L14
+            r2 = r0[r1]
+            r4.remove(r2)
+            int r1 = r1 + 1
+            goto La
+        L14:
+            return
+    }
+
+    public final void minusAssign(androidx.collection.LongSet r14) {
+            r13 = this;
+            java.lang.String r0 = "keys"
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r14, r0)
+            long[] r0 = r14.elements
+            long[] r14 = r14.metadata
+            int r1 = r14.length
+            int r1 = r1 + (-2)
+            if (r1 < 0) goto L48
+            r2 = 0
+            r3 = r2
+        L10:
+            r4 = r14[r3]
+            long r6 = ~r4
+            r8 = 7
+            long r6 = r6 << r8
+            long r6 = r6 & r4
+            r8 = -9187201950435737472(0x8080808080808080, double:-2.937446524422997E-306)
+            long r6 = r6 & r8
+            int r6 = (r6 > r8 ? 1 : (r6 == r8 ? 0 : -1))
+            if (r6 == 0) goto L43
+            int r6 = r3 - r1
+            int r6 = ~r6
+            int r6 = r6 >>> 31
+            r7 = 8
+            int r6 = 8 - r6
+            r8 = r2
+        L2a:
+            if (r8 >= r6) goto L41
+            r9 = 255(0xff, double:1.26E-321)
+            long r9 = r9 & r4
+            r11 = 128(0x80, double:6.3E-322)
+            int r9 = (r9 > r11 ? 1 : (r9 == r11 ? 0 : -1))
+            if (r9 >= 0) goto L3d
+            int r9 = r3 << 3
+            int r9 = r9 + r8
+            r9 = r0[r9]
+            r13.remove(r9)
+        L3d:
+            long r4 = r4 >> r7
+            int r8 = r8 + 1
+            goto L2a
+        L41:
+            if (r6 != r7) goto L48
+        L43:
+            if (r3 == r1) goto L48
+            int r3 = r3 + 1
+            goto L10
+        L48:
+            return
+    }
+
+    public final void minusAssign(long[] r5) {
+            r4 = this;
+            java.lang.String r0 = "keys"
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r5, r0)
+            int r0 = r5.length
+            r1 = 0
+        L7:
+            if (r1 >= r0) goto L11
+            r2 = r5[r1]
+            r4.remove(r2)
+            int r1 = r1 + 1
+            goto L7
+        L11:
+            return
+    }
+
+    public final void plusAssign(androidx.collection.LongLongMap r2) {
+            r1 = this;
+            java.lang.String r0 = "from"
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r2, r0)
+            r1.putAll(r2)
+            return
+    }
+
+    public final long put(long r4, long r6, long r8) {
+            r3 = this;
+            int r0 = r3.findInsertIndex(r4)
+            if (r0 >= 0) goto L8
+            int r0 = ~r0
+            goto Ld
+        L8:
+            long[] r8 = r3.values
+            r1 = r8[r0]
+            r8 = r1
+        Ld:
+            long[] r1 = r3.keys
+            r1[r0] = r4
+            long[] r4 = r3.values
+            r4[r0] = r6
+            return r8
+    }
+
+    public final void put(long r1, long r3) {
+            r0 = this;
+            r0.set(r1, r3)
+            return
+    }
+
+    public final void putAll(androidx.collection.LongLongMap r17) {
+            r16 = this;
+            r0 = r17
+            java.lang.String r1 = "from"
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r0, r1)
+            long[] r1 = r0.keys
+            long[] r2 = r0.values
+            long[] r0 = r0.metadata
+            int r3 = r0.length
+            int r3 = r3 + (-2)
+            if (r3 < 0) goto L58
+            r4 = 0
+            r5 = r4
+        L14:
+            r6 = r0[r5]
+            long r8 = ~r6
+            r10 = 7
+            long r8 = r8 << r10
+            long r8 = r8 & r6
+            r10 = -9187201950435737472(0x8080808080808080, double:-2.937446524422997E-306)
+            long r8 = r8 & r10
+            int r8 = (r8 > r10 ? 1 : (r8 == r10 ? 0 : -1))
+            if (r8 == 0) goto L51
+            int r8 = r5 - r3
+            int r8 = ~r8
+            int r8 = r8 >>> 31
+            r9 = 8
+            int r8 = 8 - r8
+            r10 = r4
+        L2e:
+            if (r10 >= r8) goto L4c
+            r11 = 255(0xff, double:1.26E-321)
+            long r11 = r11 & r6
+            r13 = 128(0x80, double:6.3E-322)
+            int r11 = (r11 > r13 ? 1 : (r11 == r13 ? 0 : -1))
+            if (r11 >= 0) goto L46
+            int r11 = r5 << 3
+            int r11 = r11 + r10
+            r12 = r1[r11]
+            r14 = r2[r11]
+            r11 = r16
+            r11.set(r12, r14)
+            goto L48
+        L46:
+            r11 = r16
+        L48:
+            long r6 = r6 >> r9
+            int r10 = r10 + 1
+            goto L2e
+        L4c:
+            r11 = r16
+            if (r8 != r9) goto L5a
+            goto L53
+        L51:
+            r11 = r16
+        L53:
+            if (r5 == r3) goto L5a
+            int r5 = r5 + 1
+            goto L14
+        L58:
+            r11 = r16
+        L5a:
+            return
+    }
+
+    public final void remove(long r1) {
+            r0 = this;
+            int r1 = r0.findKeyIndex(r1)
+            if (r1 < 0) goto L9
+            r0.removeValueAt(r1)
+        L9:
+            return
+    }
+
+    public final boolean remove(long r3, long r5) {
+            r2 = this;
+            int r3 = r2.findKeyIndex(r3)
+            if (r3 < 0) goto L13
+            long[] r4 = r2.values
+            r0 = r4[r3]
+            int r4 = (r0 > r5 ? 1 : (r0 == r5 ? 0 : -1))
+            if (r4 != 0) goto L13
+            r2.removeValueAt(r3)
+            r3 = 1
+            return r3
+        L13:
+            r3 = 0
+            return r3
+    }
+
+    public final void removeIf(kotlin.jvm.functions.Function2<? super java.lang.Long, ? super java.lang.Long, java.lang.Boolean> r15) {
+            r14 = this;
+            java.lang.String r0 = "predicate"
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r15, r0)
+            r0 = r14
+            androidx.collection.LongLongMap r0 = (androidx.collection.LongLongMap) r0
+            long[] r0 = r0.metadata
+            int r1 = r0.length
+            int r1 = r1 + (-2)
+            if (r1 < 0) goto L63
+            r2 = 0
+            r3 = r2
+        L11:
+            r4 = r0[r3]
+            long r6 = ~r4
+            r8 = 7
+            long r6 = r6 << r8
+            long r6 = r6 & r4
+            r8 = -9187201950435737472(0x8080808080808080, double:-2.937446524422997E-306)
+            long r6 = r6 & r8
+            int r6 = (r6 > r8 ? 1 : (r6 == r8 ? 0 : -1))
+            if (r6 == 0) goto L5e
+            int r6 = r3 - r1
+            int r6 = ~r6
+            int r6 = r6 >>> 31
+            r7 = 8
+            int r6 = 8 - r6
+            r8 = r2
+        L2b:
+            if (r8 >= r6) goto L5c
+            r9 = 255(0xff, double:1.26E-321)
+            long r9 = r9 & r4
+            r11 = 128(0x80, double:6.3E-322)
+            int r9 = (r9 > r11 ? 1 : (r9 == r11 ? 0 : -1))
+            if (r9 >= 0) goto L58
+            int r9 = r3 << 3
+            int r9 = r9 + r8
+            long[] r10 = r14.keys
+            r11 = r10[r9]
+            java.lang.Long r10 = java.lang.Long.valueOf(r11)
+            long[] r11 = r14.values
+            r12 = r11[r9]
+            java.lang.Long r11 = java.lang.Long.valueOf(r12)
+            java.lang.Object r10 = r15.invoke(r10, r11)
+            java.lang.Boolean r10 = (java.lang.Boolean) r10
+            boolean r10 = r10.booleanValue()
+            if (r10 == 0) goto L58
+            r14.removeValueAt(r9)
+        L58:
+            long r4 = r4 >> r7
+            int r8 = r8 + 1
+            goto L2b
+        L5c:
+            if (r6 != r7) goto L63
+        L5e:
+            if (r3 == r1) goto L63
+            int r3 = r3 + 1
+            goto L11
+        L63:
+            return
+    }
+
+    public final void removeValueAt(int r9) {
+            r8 = this;
+            int r0 = r8._size
+            int r0 = r0 + (-1)
+            r8._size = r0
+            long[] r0 = r8.metadata
+            int r1 = r8._capacity
+            int r2 = r9 >> 3
+            r3 = r9 & 7
+            int r3 = r3 << 3
+            r4 = r0[r2]
+            r6 = 255(0xff, double:1.26E-321)
+            long r6 = r6 << r3
+            long r6 = ~r6
+            long r4 = r4 & r6
+            r6 = 254(0xfe, double:1.255E-321)
+            long r6 = r6 << r3
+            long r3 = r4 | r6
+            r0[r2] = r3
+            int r9 = r9 + (-7)
+            r9 = r9 & r1
+            r1 = r1 & 7
+            int r9 = r9 + r1
+            int r9 = r9 >> 3
+            r0[r9] = r3
+            return
+    }
+
+    public final void set(long r3, long r5) {
+            r2 = this;
+            int r0 = r2.findInsertIndex(r3)
+            if (r0 >= 0) goto L7
+            int r0 = ~r0
+        L7:
+            long[] r1 = r2.keys
+            r1[r0] = r3
+            long[] r3 = r2.values
+            r3[r0] = r5
+            return
+    }
+
+    public final int trim() {
+            r2 = this;
+            int r0 = r2._capacity
+            int r1 = r2._size
+            int r1 = androidx.collection.ScatterMapKt.unloadedCapacity(r1)
+            int r1 = androidx.collection.ScatterMapKt.normalizeCapacity(r1)
+            if (r1 >= r0) goto L15
+            r2.resizeStorage(r1)
+            int r1 = r2._capacity
+            int r0 = r0 - r1
+            return r0
+        L15:
+            r0 = 0
+            return r0
+    }
+}

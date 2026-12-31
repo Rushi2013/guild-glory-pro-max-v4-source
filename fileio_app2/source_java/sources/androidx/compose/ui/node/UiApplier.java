@@ -1,0 +1,86 @@
+package androidx.compose.ui.node;
+/* compiled from: UiApplier.android.kt */
+@kotlin.Metadata(d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\n\b\u0000\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B\r\u0012\u0006\u0010\u0003\u001a\u00020\u0002¢\u0006\u0002\u0010\u0004J\u0018\u0010\u0005\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\u0002H\u0016J\u0018\u0010\n\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\u0002H\u0016J \u0010\u000b\u001a\u00020\u00062\u0006\u0010\f\u001a\u00020\b2\u0006\u0010\r\u001a\u00020\b2\u0006\u0010\u000e\u001a\u00020\bH\u0016J\b\u0010\u000f\u001a\u00020\u0006H\u0014J\b\u0010\u0010\u001a\u00020\u0006H\u0016J\u0018\u0010\u0011\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\b2\u0006\u0010\u000e\u001a\u00020\bH\u0016¨\u0006\u0012"}, d2 = {"Landroidx/compose/ui/node/UiApplier;", "Landroidx/compose/runtime/AbstractApplier;", "Landroidx/compose/ui/node/LayoutNode;", "root", "(Landroidx/compose/ui/node/LayoutNode;)V", "insertBottomUp", "", "index", "", "instance", "insertTopDown", "move", "from", "to", "count", "onClear", "onEndChanges", "remove", "ui_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
+/* loaded from: /home/user/fileio_app2/apk_extracted/classes.dex */
+public final class UiApplier extends androidx.compose.runtime.AbstractApplier<androidx.compose.ui.node.LayoutNode> {
+    public static final int $stable = 0;
+
+    static {
+            return
+    }
+
+    public UiApplier(androidx.compose.ui.node.LayoutNode r1) {
+            r0 = this;
+            r0.<init>(r1)
+            return
+    }
+
+    public void insertBottomUp(int r2, androidx.compose.ui.node.LayoutNode r3) {
+            r1 = this;
+            java.lang.Object r0 = r1.getCurrent()
+            androidx.compose.ui.node.LayoutNode r0 = (androidx.compose.ui.node.LayoutNode) r0
+            r0.insertAt$ui_release(r2, r3)
+            return
+    }
+
+    @Override // androidx.compose.runtime.Applier
+    public /* bridge */ /* synthetic */ void insertBottomUp(int r1, java.lang.Object r2) {
+            r0 = this;
+            androidx.compose.ui.node.LayoutNode r2 = (androidx.compose.ui.node.LayoutNode) r2
+            r0.insertBottomUp(r1, r2)
+            return
+    }
+
+    public void insertTopDown(int r1, androidx.compose.ui.node.LayoutNode r2) {
+            r0 = this;
+            return
+    }
+
+    @Override // androidx.compose.runtime.Applier
+    public /* bridge */ /* synthetic */ void insertTopDown(int r1, java.lang.Object r2) {
+            r0 = this;
+            androidx.compose.ui.node.LayoutNode r2 = (androidx.compose.ui.node.LayoutNode) r2
+            r0.insertTopDown(r1, r2)
+            return
+    }
+
+    @Override // androidx.compose.runtime.Applier
+    public void move(int r2, int r3, int r4) {
+            r1 = this;
+            java.lang.Object r0 = r1.getCurrent()
+            androidx.compose.ui.node.LayoutNode r0 = (androidx.compose.ui.node.LayoutNode) r0
+            r0.move$ui_release(r2, r3, r4)
+            return
+    }
+
+    @Override // androidx.compose.runtime.AbstractApplier
+    protected void onClear() {
+            r1 = this;
+            java.lang.Object r0 = r1.getRoot()
+            androidx.compose.ui.node.LayoutNode r0 = (androidx.compose.ui.node.LayoutNode) r0
+            r0.removeAll$ui_release()
+            return
+    }
+
+    @Override // androidx.compose.runtime.Applier
+    public void onEndChanges() {
+            r1 = this;
+            super.onEndChanges()
+            java.lang.Object r0 = r1.getRoot()
+            androidx.compose.ui.node.LayoutNode r0 = (androidx.compose.ui.node.LayoutNode) r0
+            androidx.compose.ui.node.Owner r0 = r0.getOwner$ui_release()
+            if (r0 == 0) goto L12
+            r0.onEndApplyChanges()
+        L12:
+            return
+    }
+
+    @Override // androidx.compose.runtime.Applier
+    public void remove(int r2, int r3) {
+            r1 = this;
+            java.lang.Object r0 = r1.getCurrent()
+            androidx.compose.ui.node.LayoutNode r0 = (androidx.compose.ui.node.LayoutNode) r0
+            r0.removeAt$ui_release(r2, r3)
+            return
+    }
+}

@@ -1,0 +1,52 @@
+package androidx.compose.material3;
+/* compiled from: Tooltip.android.kt */
+@kotlin.Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\b\u0004\b\u0083\u0001\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002j\u0002\b\u0003j\u0002\b\u0004¨\u0006\u0005"}, d2 = {"Landroidx/compose/material3/CaretType;", "", "(Ljava/lang/String;I)V", "Plain", "Rich", "material3_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
+/* loaded from: /home/user/fileio_app2/apk_extracted/classes.dex */
+enum CaretType extends java.lang.Enum<androidx.compose.material3.CaretType> {
+    private static final /* synthetic */ androidx.compose.material3.CaretType[] $VALUES = null;
+    public static final androidx.compose.material3.CaretType Plain = null;
+    public static final androidx.compose.material3.CaretType Rich = null;
+
+    private static final /* synthetic */ androidx.compose.material3.CaretType[] $values() {
+            androidx.compose.material3.CaretType r0 = androidx.compose.material3.CaretType.Plain
+            androidx.compose.material3.CaretType r1 = androidx.compose.material3.CaretType.Rich
+            androidx.compose.material3.CaretType[] r0 = new androidx.compose.material3.CaretType[]{r0, r1}
+            return r0
+    }
+
+    static {
+            androidx.compose.material3.CaretType r0 = new androidx.compose.material3.CaretType
+            java.lang.String r1 = "Plain"
+            r2 = 0
+            r0.<init>(r1, r2)
+            androidx.compose.material3.CaretType.Plain = r0
+            androidx.compose.material3.CaretType r0 = new androidx.compose.material3.CaretType
+            java.lang.String r1 = "Rich"
+            r2 = 1
+            r0.<init>(r1, r2)
+            androidx.compose.material3.CaretType.Rich = r0
+            androidx.compose.material3.CaretType[] r0 = $values()
+            androidx.compose.material3.CaretType.$VALUES = r0
+            return
+    }
+
+    CaretType(java.lang.String r1, int r2) {
+            r0 = this;
+            r0.<init>(r1, r2)
+            return
+    }
+
+    public static androidx.compose.material3.CaretType valueOf(java.lang.String r1) {
+            java.lang.Class<androidx.compose.material3.CaretType> r0 = androidx.compose.material3.CaretType.class
+            java.lang.Enum r1 = java.lang.Enum.valueOf(r0, r1)
+            androidx.compose.material3.CaretType r1 = (androidx.compose.material3.CaretType) r1
+            return r1
+    }
+
+    public static androidx.compose.material3.CaretType[] values() {
+            androidx.compose.material3.CaretType[] r0 = androidx.compose.material3.CaretType.$VALUES
+            java.lang.Object r0 = r0.clone()
+            androidx.compose.material3.CaretType[] r0 = (androidx.compose.material3.CaretType[]) r0
+            return r0
+    }
+}

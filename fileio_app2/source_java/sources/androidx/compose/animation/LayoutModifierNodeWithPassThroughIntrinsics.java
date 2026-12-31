@@ -1,0 +1,45 @@
+package androidx.compose.animation;
+/* compiled from: AnimationModifier.kt */
+@kotlin.Metadata(d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\b \u0018\u00002\u00020\u00012\u00020\u0002B\u0005¢\u0006\u0002\u0010\u0003J\u001c\u0010\u0004\u001a\u00020\u0005*\u00020\u00062\u0006\u0010\u0007\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\u0005H\u0016J\u001c\u0010\n\u001a\u00020\u0005*\u00020\u00062\u0006\u0010\u0007\u001a\u00020\b2\u0006\u0010\u000b\u001a\u00020\u0005H\u0016J\u001c\u0010\f\u001a\u00020\u0005*\u00020\u00062\u0006\u0010\u0007\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\u0005H\u0016J\u001c\u0010\r\u001a\u00020\u0005*\u00020\u00062\u0006\u0010\u0007\u001a\u00020\b2\u0006\u0010\u000b\u001a\u00020\u0005H\u0016¨\u0006\u000e"}, d2 = {"Landroidx/compose/animation/LayoutModifierNodeWithPassThroughIntrinsics;", "Landroidx/compose/ui/node/LayoutModifierNode;", "Landroidx/compose/ui/Modifier$Node;", "()V", "maxIntrinsicHeight", "", "Landroidx/compose/ui/layout/IntrinsicMeasureScope;", "measurable", "Landroidx/compose/ui/layout/IntrinsicMeasurable;", "width", "maxIntrinsicWidth", "height", "minIntrinsicHeight", "minIntrinsicWidth", "animation_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
+/* loaded from: /home/user/fileio_app2/apk_extracted/classes.dex */
+public abstract class LayoutModifierNodeWithPassThroughIntrinsics extends androidx.compose.ui.Modifier.Node implements androidx.compose.ui.node.LayoutModifierNode {
+    public static final int $stable = 0;
+
+    static {
+            return
+    }
+
+    public LayoutModifierNodeWithPassThroughIntrinsics() {
+            r0 = this;
+            r0.<init>()
+            return
+    }
+
+    @Override // androidx.compose.ui.node.LayoutModifierNode
+    public int maxIntrinsicHeight(androidx.compose.ui.layout.IntrinsicMeasureScope r1, androidx.compose.ui.layout.IntrinsicMeasurable r2, int r3) {
+            r0 = this;
+            int r1 = r2.maxIntrinsicHeight(r3)
+            return r1
+    }
+
+    @Override // androidx.compose.ui.node.LayoutModifierNode
+    public int maxIntrinsicWidth(androidx.compose.ui.layout.IntrinsicMeasureScope r1, androidx.compose.ui.layout.IntrinsicMeasurable r2, int r3) {
+            r0 = this;
+            int r1 = r2.maxIntrinsicWidth(r3)
+            return r1
+    }
+
+    @Override // androidx.compose.ui.node.LayoutModifierNode
+    public int minIntrinsicHeight(androidx.compose.ui.layout.IntrinsicMeasureScope r1, androidx.compose.ui.layout.IntrinsicMeasurable r2, int r3) {
+            r0 = this;
+            int r1 = r2.minIntrinsicHeight(r3)
+            return r1
+    }
+
+    @Override // androidx.compose.ui.node.LayoutModifierNode
+    public int minIntrinsicWidth(androidx.compose.ui.layout.IntrinsicMeasureScope r1, androidx.compose.ui.layout.IntrinsicMeasurable r2, int r3) {
+            r0 = this;
+            int r1 = r2.minIntrinsicWidth(r3)
+            return r1
+    }
+}

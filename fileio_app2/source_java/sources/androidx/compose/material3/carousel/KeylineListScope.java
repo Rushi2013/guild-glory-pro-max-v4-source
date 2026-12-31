@@ -1,0 +1,22 @@
+package androidx.compose.material3.carousel;
+/* compiled from: KeylineList.kt */
+@kotlin.Metadata(d1 = {"\u0000\u001c\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u0007\n\u0000\n\u0002\u0010\u000b\n\u0000\b`\u0018\u00002\u00020\u0001J\u001a\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u0007H&ø\u0001\u0000\u0082\u0002\u0006\n\u0004\b!0\u0001¨\u0006\bÀ\u0006\u0001"}, d2 = {"Landroidx/compose/material3/carousel/KeylineListScope;", "", "add", "", "size", "", "isAnchor", "", "material3_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
+/* loaded from: /home/user/fileio_app2/apk_extracted/classes.dex */
+public interface KeylineListScope {
+    static /* synthetic */ void add$default(androidx.compose.material3.carousel.KeylineListScope r0, float r1, boolean r2, int r3, java.lang.Object r4) {
+            if (r4 != 0) goto Lb
+            r3 = r3 & 2
+            if (r3 == 0) goto L7
+            r2 = 0
+        L7:
+            r0.add(r1, r2)
+            return
+        Lb:
+            java.lang.UnsupportedOperationException r0 = new java.lang.UnsupportedOperationException
+            java.lang.String r1 = "Super calls with default arguments not supported in this target, function: add"
+            r0.<init>(r1)
+            throw r0
+    }
+
+    void add(float r1, boolean r2);
+}
